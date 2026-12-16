@@ -12,27 +12,27 @@
   --stack-1: #1d1f28;
   --stack-2: #121319;
   --navy: #0f1014;
-  --tech-blue: #dca61f;
+  --tech-blue: #b66d48;
   --labsus-gradient: linear-gradient(145deg, #1b1c24 0%, #14151b 65%, #0e0f13 100%);
-  --mustard-white-grad: linear-gradient(174deg,
-      #c8910e 0%,
-      #dba419 42%,
-      #e8b930 62%,
-      #f2d878 72%,
-      #faf2d4 82%,
-      #ffffff 90%,
+  --copper-white-grad: linear-gradient(174deg,
+      #9c5838 0%,
+      #b66d48 40%,
+      #ca855e 62%,
+      #dfb192 72%,
+      #f1dcd0 83%,
+      #faf6f2 92%,
       #ffffff 100%);
   --ivory: #ffffff;
   --ivory-soft: #e6e4de;
   --muted: #a6a298;
-  --bronze: #dca61f;
-  --bronze-bright: #f2cf5b;
-  --bronze-dim: rgba(220, 166, 31, 0.34);
+  --bronze: #b66d48;
+  --bronze-bright: #ce8a64;
+  --bronze-dim: rgba(182, 109, 72, 0.34);
   --hairline: rgba(255, 255, 255, 0.10);
-  --hairline-strong: rgba(220, 166, 31, 0.28);
+  --hairline-strong: rgba(182, 109, 72, 0.28);
   --card-stack-shadow:
     4px 4px 0 -1px var(--stack-1),
-    4px 4px 0 0 rgba(220, 166, 31, 0.20),
+    4px 4px 0 0 rgba(182, 109, 72, 0.20),
     9px 9px 0 -2px var(--stack-2),
     9px 9px 0 -1px rgba(255, 255, 255, 0.08),
     0 22px 44px -14px rgba(0, 0, 0, 0.72);
@@ -89,7 +89,7 @@ body::after {
   opacity: 0.06;
 }
 
-/* Uniform dark Charcoal + Mustard/White contrast tokens for elevated stacks */
+/* Uniform dark Charcoal + Copper/White contrast tokens for elevated stacks */
 .marquee-band,
 .bento-backends,
 .podium-card,
@@ -98,11 +98,11 @@ body::after {
   --ivory: #ffffff;
   --ivory-soft: #e6e4de;
   --muted: #a6a298;
-  --bronze: #dca61f;
-  --bronze-bright: #f2cf5b;
-  --bronze-dim: rgba(220, 166, 31, 0.34);
+  --bronze: #b66d48;
+  --bronze-bright: #ce8a64;
+  --bronze-dim: rgba(182, 109, 72, 0.34);
   --hairline: rgba(255, 255, 255, 0.11);
-  --hairline-strong: rgba(220, 166, 31, 0.28);
+  --hairline-strong: rgba(182, 109, 72, 0.28);
   color: var(--ivory);
 }
 
@@ -231,7 +231,7 @@ button {
   font-size: 9.2px;
   letter-spacing: 3.1px;
   text-transform: uppercase;
-  fill: rgba(220, 166, 31, 0.56);
+  fill: rgba(182, 109, 72, 0.56);
 }
 
 /* ==========================================================================
@@ -272,7 +272,7 @@ button {
   right: 0;
   bottom: -1px;
   height: 1.5px;
-  background: linear-gradient(90deg, #c8910e 0%, #e8b930 70%, #ffffff 100%);
+  background: linear-gradient(90deg, #9c5838 0%, #c47a54 70%, #f5efe9 100%);
   transform-origin: 0 50%;
   transform: scaleX(0);
   pointer-events: none;
@@ -294,8 +294,8 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  border: 1px solid rgba(220, 166, 31, 0.42);
-  background: linear-gradient(135deg, #272213 0%, #14151b 100%);
+  border: 1px solid rgba(182, 109, 72, 0.42);
+  background: linear-gradient(135deg, #241812 0%, #14151b 100%);
   display: grid;
   place-items: center;
   color: var(--bronze-bright);
@@ -338,7 +338,7 @@ button {
 
 .topnav a:hover {
   color: var(--bronze-bright);
-  background: rgba(220, 166, 31, 0.09);
+  background: rgba(182, 109, 72, 0.10);
   letter-spacing: 0.015em;
 }
 
@@ -371,10 +371,10 @@ button {
 }
 
 .resume-pill:hover {
-  background: linear-gradient(120deg, #dca61f 0%, #f2cf5b 72%, #ffffff 100%);
-  border-color: #f2cf5b;
+  background: linear-gradient(120deg, #a65f3c 0%, #c8825b 72%, #f4ede6 100%);
+  border-color: #ce8a64;
   color: #0f1014;
-  box-shadow: 2px 2px 0 rgba(220, 166, 31, 0.32);
+  box-shadow: 2px 2px 0 rgba(182, 109, 72, 0.32);
 }
 
 .menu-btn {
@@ -502,11 +502,11 @@ button {
 }
 
 .btn-ivory {
-  background: linear-gradient(122deg, #dca61f 0%, #f0cd55 72%, #ffffff 100%);
+  background: linear-gradient(122deg, #a65f3c 0%, #c8825b 72%, #f4ede6 100%);
   color: #0f1014;
-  border: 1px solid #f0cd55;
+  border: 1px solid #c8825b;
   font-weight: 600;
-  box-shadow: 3px 3px 0 rgba(220, 166, 31, 0.28);
+  box-shadow: 3px 3px 0 rgba(182, 109, 72, 0.28);
 }
 
 .btn-ivory:hover {
@@ -536,7 +536,7 @@ button {
   padding: 0 16px;
   border-radius: 999px;
   border: 1px solid var(--bronze-dim);
-  background: rgba(220, 166, 31, 0.12);
+  background: rgba(182, 109, 72, 0.12);
   color: var(--bronze-bright);
   font-size: 0.85rem;
   font-weight: 500;
@@ -578,9 +578,9 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: 78% center;
-  opacity: 0.42;
+  opacity: 0.40;
   mix-blend-mode: lighten;
-  filter: contrast(1.06);
+  filter: hue-rotate(-18deg) saturate(1.12) brightness(0.92) contrast(1.06);
 }
 
 .hero-canvas {
@@ -637,7 +637,7 @@ button {
   height: 7px;
   border-radius: 50%;
   background: var(--bronze-bright);
-  box-shadow: 0 0 10px rgba(220, 166, 31, 0.65);
+  box-shadow: 0 0 10px rgba(182, 109, 72, 0.62);
   animation: pulseRing 2.6s ease-in-out infinite;
 }
 
@@ -684,7 +684,7 @@ button {
 .pin-headline em,
 .pin-callout,
 .pin-callout em {
-  background: var(--mustard-white-grad);
+  background: var(--copper-white-grad);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -873,7 +873,7 @@ html.js .hero-reveal {
   overflow-x: clip;
   overflow-y: visible;
   padding-block: 20px;
-  background: linear-gradient(115deg, #1b1812 0%, #111217 52%, #0d0e12 100%);
+  background: linear-gradient(115deg, #1b1512 0%, #111217 52%, #0d0e12 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   position: relative;
   z-index: 4;
@@ -992,7 +992,7 @@ html.js .hero-reveal {
   height: 100%;
   object-fit: cover;
   mix-blend-mode: lighten;
-  filter: contrast(1.06);
+  filter: hue-rotate(-18deg) saturate(1.12) brightness(0.92) contrast(1.06);
 }
 
 .section-bg-layer::after {
@@ -1029,7 +1029,7 @@ html.js .hero-reveal {
 .section-bg-ribbon::after {
   background:
     linear-gradient(180deg, var(--bg) 0%, rgba(15, 16, 20, 0.52) 42%, rgba(15, 16, 20, 0.90) 100%),
-    radial-gradient(ellipse 80% 70% at 70% 80%, rgba(220, 166, 31, 0.06), rgba(15, 16, 20, 0.88));
+    radial-gradient(ellipse 80% 70% at 70% 80%, rgba(182, 109, 72, 0.06), rgba(15, 16, 20, 0.88));
 }
 
 .section-top {
@@ -1137,15 +1137,15 @@ html.js .hero-reveal {
   background: rgba(22, 23, 29, 0.88);
   color: var(--ivory);
   font-weight: 600;
-  box-shadow: 3px 3px 0 -1px var(--stack-1), 3px 3px 0 0 rgba(220, 166, 31, 0.22);
+  box-shadow: 3px 3px 0 -1px var(--stack-1), 3px 3px 0 0 rgba(182, 109, 72, 0.22);
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .eclipse-scope-btn:hover {
-  background: linear-gradient(122deg, #dca61f 0%, #f0cd55 72%, #ffffff 100%);
-  border-color: #f0cd55;
+  background: linear-gradient(122deg, #a65f3c 0%, #c8825b 72%, #f4ede6 100%);
+  border-color: #ce8a64;
   color: #0f1014;
-  box-shadow: 3px 3px 0 -1px rgba(220, 166, 31, 0.35);
+  box-shadow: 3px 3px 0 -1px rgba(182, 109, 72, 0.35);
   transform: translateY(-1px);
 }
 
@@ -1232,7 +1232,7 @@ html.js .hero-reveal {
   background: #13141a;
   border-radius: 13px;
   object-fit: cover;
-  border: 1px solid rgba(220, 166, 31, 0.24);
+  border: 1px solid rgba(182, 109, 72, 0.24);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
   opacity: 0.92;
   transition:
@@ -1299,7 +1299,7 @@ html.js .hero-reveal {
   .eclipse-node:hover .node-thumb,
   .eclipse-node:focus-visible .node-thumb {
     opacity: 1;
-    border-color: rgba(242, 207, 91, 0.56);
+    border-color: rgba(206, 138, 100, 0.56);
     box-shadow: 0 24px 52px rgba(0, 0, 0, 0.78);
     filter: contrast(1.04) brightness(1.04);
   }
@@ -1432,9 +1432,9 @@ html.js .hero-reveal {
   height: 100%;
   object-fit: cover;
   object-position: center 70%;
-  opacity: 0.44;
+  opacity: 0.42;
   mix-blend-mode: lighten;
-  filter: contrast(1.06);
+  filter: hue-rotate(-18deg) saturate(1.12) brightness(0.92) contrast(1.06);
 }
 
 .pin-scrim {
@@ -1516,7 +1516,7 @@ html.js .hero-reveal {
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(220, 166, 31, 0.11),
+      rgba(182, 109, 72, 0.11),
       transparent 58%);
   opacity: 0;
   pointer-events: none;
@@ -1570,7 +1570,7 @@ html.js .hero-reveal {
 
 .rail-btn:hover:not(:disabled) {
   border-color: var(--bronze);
-  background: rgba(220, 166, 31, 0.14);
+  background: rgba(182, 109, 72, 0.14);
   color: var(--bronze-bright);
 }
 
@@ -1782,7 +1782,7 @@ html.js .hero-reveal {
   color: var(--muted);
 }
 
-/* Bento Card 1: Charcoal Monolith + Mustard Blueprint Peel */
+/* Bento Card 1: Charcoal Monolith + Copper Blueprint Peel */
 .bento-backends {
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -1798,9 +1798,9 @@ html.js .hero-reveal {
   inset: 0;
   z-index: 3;
   background:
-    linear-gradient(rgba(220, 166, 31, 0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(220, 166, 31, 0.15) 1px, transparent 1px),
-    linear-gradient(128deg, #33270d 0%, #1c180f 48%, #101116 100%);
+    linear-gradient(rgba(182, 109, 72, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 109, 72, 0.16) 1px, transparent 1px),
+    linear-gradient(128deg, #2b1a12 0%, #1a1310 48%, #101116 100%);
   background-size: 46px 46px, 46px 46px, 100% 100%;
   background-position: -1px -1px, -1px -1px, 0 0;
   will-change: clip-path;
@@ -1812,8 +1812,8 @@ html.js .hero-reveal {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 82% 76%,
-      rgba(220, 166, 31, 0.22) 0%,
-      rgba(242, 207, 91, 0.08) 58%,
+      rgba(182, 109, 72, 0.22) 0%,
+      rgba(206, 138, 100, 0.08) 58%,
       rgba(15, 16, 20, 0.38) 100%);
 }
 
@@ -1825,7 +1825,7 @@ html.js .hero-reveal {
   padding: 9px 15px;
   border-radius: 999px;
   background: rgba(15, 16, 20, 0.86);
-  border: 1px solid rgba(220, 166, 31, 0.45);
+  border: 1px solid rgba(182, 109, 72, 0.45);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   color: var(--bronze-bright);
   font-family: var(--font-mono);
@@ -1871,7 +1871,7 @@ html.js .hero-reveal {
   grid-column: 2;
   grid-row: 1;
   background:
-    radial-gradient(circle at 80% 25%, rgba(220, 166, 31, 0.08), transparent 62%),
+    radial-gradient(circle at 80% 25%, rgba(182, 109, 72, 0.08), transparent 62%),
     var(--surface);
 }
 
@@ -1910,8 +1910,8 @@ html.js .hero-reveal {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #241d0f;
-  border: 1px solid rgba(220, 166, 31, 0.46);
+  background: #241711;
+  border: 1px solid rgba(182, 109, 72, 0.46);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1995,7 +1995,7 @@ html.js .hero-reveal {
   }
 }
 
-/* Bento Card 3: Tilted 3D Charcoal Matrix + Mustard Spotlight */
+/* Bento Card 3: Tilted 3D Charcoal Matrix + Copper Spotlight */
 .bento-sandbox {
   grid-column: 2;
   grid-row: 2;
@@ -2024,8 +2024,8 @@ html.js .hero-reveal {
   opacity: 0;
   transition: opacity 320ms var(--ease-vercel);
   background: radial-gradient(220px circle at var(--mx, 72%) var(--my, 50%),
-      rgba(220, 166, 31, 0.22),
-      rgba(220, 166, 31, 0.06) 45%,
+      rgba(182, 109, 72, 0.22),
+      rgba(182, 109, 72, 0.06) 45%,
       transparent 75%);
 }
 
@@ -2068,7 +2068,7 @@ html.js .hero-reveal {
   border: 1px solid rgba(255, 255, 255, calc(0.08 + var(--glow, 0) * 0.42));
   box-shadow:
     inset 0 0 0 3px #0f1014,
-    inset 0 0 0 4px rgba(220, 166, 31, calc(0.03 + var(--glow, 0) * 0.28)),
+    inset 0 0 0 4px rgba(182, 109, 72, calc(0.03 + var(--glow, 0) * 0.28)),
     0 4px 10px rgba(0, 0, 0, 0.65);
   transition:
     transform 260ms var(--ease-vercel),
@@ -2080,12 +2080,12 @@ html.js .hero-reveal {
   position: absolute;
   inset: 8px;
   border-radius: 5px;
-  border: 1px solid rgba(220, 166, 31, calc(0.04 + var(--glow, 0) * 0.22));
+  border: 1px solid rgba(182, 109, 72, calc(0.04 + var(--glow, 0) * 0.22));
 }
 
 .sandbox-tile.is-hero {
   z-index: 4;
-  background: #2b2310;
+  background: #281912;
   border-color: var(--bronze);
   display: flex;
   align-items: center;
@@ -2105,7 +2105,7 @@ html.js .hero-reveal {
 .bento-sandbox.is-active .sandbox-tile.is-hero {
   transform: translateZ(18px) scale(1.09);
   border-color: var(--bronze-bright);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.85), 0 0 24px rgba(220, 166, 31, 0.28);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.85), 0 0 24px rgba(182, 109, 72, 0.28);
 }
 
 .hero-frame {
@@ -2333,7 +2333,7 @@ html.js .hero-reveal {
   transform: translate(-2px, -3px);
   box-shadow:
     6px 6px 0 -1px var(--stack-1),
-    6px 6px 0 0 rgba(220, 166, 31, 0.24),
+    6px 6px 0 0 rgba(182, 109, 72, 0.24),
     12px 12px 0 -2px var(--stack-2),
     12px 12px 0 -1px rgba(255, 255, 255, 0.12),
     0 24px 44px -14px rgba(0, 0, 0, 0.8);
@@ -2386,7 +2386,7 @@ html.js .hero-reveal {
   transform: translate(-2px, -4px);
   box-shadow:
     6px 6px 0 -1px var(--stack-1),
-    6px 6px 0 0 rgba(220, 166, 31, 0.26),
+    6px 6px 0 0 rgba(182, 109, 72, 0.26),
     12px 12px 0 -2px var(--stack-2),
     12px 12px 0 -1px rgba(255, 255, 255, 0.12),
     0 24px 46px -14px rgba(0, 0, 0, 0.85);
@@ -2588,7 +2588,7 @@ html.js .hero-reveal {
   font-weight: 400;
   font-size: clamp(1.5rem, 3vw, 2.1rem);
   line-height: 1.08;
-  background: var(--mustard-white-grad);
+  background: var(--copper-white-grad);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -2699,9 +2699,9 @@ html.js .hero-reveal {
 }
 
 .modal-box .btn-ivory {
-  background: linear-gradient(122deg, #dca61f 0%, #f0cd55 72%, #ffffff 100%);
+  background: linear-gradient(122deg, #a65f3c 0%, #c8825b 72%, #f4ede6 100%);
   color: #0f1014;
-  border-color: #f0cd55;
+  border-color: #c8825b;
   box-shadow: none;
 }
 
@@ -2712,14 +2712,14 @@ html.js .hero-reveal {
 }
 
 .modal-box .btn-ghost {
-  background: rgba(220, 166, 31, 0.12);
+  background: rgba(182, 109, 72, 0.12);
   color: #ffffff;
-  border-color: rgba(220, 166, 31, 0.36);
+  border-color: rgba(182, 109, 72, 0.36);
 }
 
 .modal-box .btn-ghost:hover {
-  border-color: #f2cf5b;
-  color: #f2cf5b;
+  border-color: #ce8a64;
+  color: #ce8a64;
 }
 
 /* ==========================================================================
@@ -2944,7 +2944,7 @@ html.js .hero-reveal {
   :root {
     --card-stack-shadow:
       3px 3px 0 -1px var(--stack-1),
-      3px 3px 0 0 rgba(220, 166, 31, 0.20),
+      3px 3px 0 0 rgba(182, 109, 72, 0.20),
       6px 6px 0 -2px var(--stack-2),
       6px 6px 0 -1px rgba(255, 255, 255, 0.08),
       0 16px 30px -12px rgba(0, 0, 0, 0.72);
