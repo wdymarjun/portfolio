@@ -1,5 +1,8 @@
 .vercel
 *.png
 !asc-icon.png
+!portfolio-icon.png
+!grain.png
+!assets/*.png
 .DS_Store
 Thumbs.db

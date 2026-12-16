@@ -1,829 +1,637 @@
 <!DOCTYPE html>
-<html lang="en" class="can-stack">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <script>
-    (function () {
-      var d = document.documentElement;
-      d.classList.add('js');
-      try {
-        // Intro cinematic plays once per browser session, never for reduced-motion users.
-        if (!sessionStorage.getItem('introSeen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on');
-      } catch (e) { }
-    })();
+    document.documentElement.classList.add('js');
   </script>
 
-  <title>Arjun Singh — Systems Engineer & Technical Product Builder</title>
+  <title>Arjun Singh — Product Builder &amp; Systems Engineer</title>
   <meta name="description"
-    content="Portfolio of Arjun Singh (@wdymarjun). Systems-oriented Software Engineer & Technical Product Builder bridging low-level Lua game engine architecture, C++ algorithms, applied mathematical intuition, and AI prompt engineering." />
+    content="Arjun Singh (@wdymarjun) — Aspiring Product Manager & Systems Engineer building AI tools, 3D spatial worlds, and async Python systems." />
   <meta name="author" content="Arjun Singh" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#0f1014" />
   <meta name="color-scheme" content="dark" />
-  <meta property="og:title" content="Arjun Singh — Systems Engineer & Technical Product Builder" />
+  <meta property="og:title" content="Arjun Singh — Product Builder &amp; Systems Engineer" />
   <meta property="og:description"
-    content="Explore the portfolio and work of Arjun Singh, systems-oriented software engineer and technical product builder." />
+    content="Shipped AI products, interactive 3D worlds, network telemetry, and Python AI pipelines by Arjun Singh." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="og-card.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image" content="og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Arjun Singh — Systems Engineer & Technical Product Builder" />
-  <meta name="twitter:description" content="Explore the portfolio and work of Arjun Singh." />
-  <meta name="twitter:image" content="og-card.png" />
+  <meta name="twitter:image" content="og-card.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="portfolio-icon.svg" />
   <link rel="icon" type="image/png" sizes="512x512" href="portfolio-icon.png" />
   <link rel="apple-touch-icon" href="portfolio-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
-    rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=hackathon-media-2.3">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=responsive-1.0" />
 </head>
 
 <body>
+  <a href="#eclipse" class="skip-link">Skip to shipped products</a>
+  <div class="sr-only" aria-live="polite" id="liveStatus"></div>
 
-  <!-- Accessible skip link for keyboard & screen reader navigation -->
-  <a href="#hero" class="skip-link mono">Skip to content ↵</a>
+  <!-- Eased Scroll-Turning Minimal Precision Gear + Curved Animated Typography -->
+  <svg id="scrollDial" viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <path id="gearTextArc" d="M 200,200 m -146,0 a 146,146 0 1,1 292,0 a 146,146 0 1,1 -292,0" />
+    </defs>
+    <g id="gearTeeth" fill="none" stroke="rgba(220,166,31,0.34)" stroke-width="1.15" stroke-linejoin="round"></g>
+    <circle cx="200" cy="200" r="172" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+    <circle cx="200" cy="200" r="126" fill="none" stroke="rgba(220,166,31,0.34)" stroke-width="0.95"
+      stroke-dasharray="6 10" />
+    <circle cx="200" cy="200" r="68" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.9" />
+    <g id="gearTextRing">
+      <text class="gear-type">
+        <textPath href="#gearTextArc" startOffset="0%">
+          ARJUN SINGH · PRODUCT &amp; SYSTEMS · WEBGL2 · PYTHON · 0 → 1 · ARJUN SINGH · PRODUCT &amp; SYSTEMS ·
+        </textPath>
+      </text>
+    </g>
+  </svg>
 
-  <!-- INTRO CINEMATIC (plays once per session, skippable) -->
-  <div id="introVideoOverlay" class="intro" role="dialog" aria-label="Intro cinematic">
-    <video id="introVideo" class="intro-video" src="intro_cinematic.mp4" muted playsinline webkit-playsinline="true" x5-playsinline="true" autoplay
-      preload="auto" disablePictureInPicture controlslist="nodownload nofullscreen noremoteplayback"></video>
-    <button type="button" class="intro-skip mono" id="introSkip">Skip intro <span aria-hidden="true">↵</span></button>
-  </div>
-
-  <!-- Fixed chrome: progress line, film grain, column frame -->
-  <div class="progress" id="scrollProgress" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="frame-lines" aria-hidden="true"></div>
-
-  <!-- NAV -->
-  <header class="nav-wrap" role="banner">
-    <nav class="nav" aria-label="Portfolio sections">
-      <a href="#hero" class="nav-brand" aria-label="Arjun Singh - Back to top">
-        <span class="nav-mark" aria-hidden="true"></span>
+  <!-- Architectural Sticky Topbar + Scroll Progress Hairline -->
+  <header class="topbar" id="siteHeader">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="Arjun Singh — Home">
+        <span class="brand-mark" aria-hidden="true">A</span>
         <span>Arjun Singh</span>
-        <span class="nav-brand-sub mono">/ Systems</span>
       </a>
 
-      <div class="nav-browser" id="navBrowser">
-        <ul class="nav-links" id="desktopNavLinks" role="list">
-          <li><a href="#hero" class="nav-link active" data-section="hero" aria-current="location"><span
-                class="nav-num mono">01</span><span>Home</span></a></li>
-          <li><a href="#work" class="nav-link" data-section="work"><span
-                class="nav-num mono">02</span><span>Work</span></a></li>
-          <li><a href="#awards" class="nav-link" data-section="awards"><span
-                class="nav-num mono">03</span><span>Podium</span></a></li>
-          <li><a href="#about" class="nav-link" data-section="about"><span
-                class="nav-num mono">04</span><span>About</span></a></li>
-          <li><a href="#contact" class="nav-link" data-section="contact"><span
-                class="nav-num mono">05</span><span>Contact</span></a></li>
-        </ul>
-        <span class="nav-indicator" id="navPillIndicator" aria-hidden="true"></span>
-      </div>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#eclipse">Products</a>
+        <a href="#thesis">Thesis</a>
+        <a href="#craft">Systems Bento</a>
+        <a href="#about">Approach</a>
+        <a href="#podium">Podium</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-      <div class="nav-actions">
-        <a href="Arjun_Singh_Resume.pdf" download="Arjun_Singh_Resume.pdf" class="nav-cta mono"
-          aria-label="Download Official Resume">
+      <div class="topbar-right">
+        <a href="Arjun_Singh_Resume.pdf" download="Arjun_Singh_Resume.pdf" class="resume-pill">
           Resume <span aria-hidden="true">↗</span>
         </a>
-        <button type="button" class="nav-toggle mono" id="navMobileToggle"
-          aria-label="Open section browser, current section Home" aria-expanded="false"
-          aria-controls="mobileSectionMenu">
-          <span class="nav-toggle-text">01 / Home</span>
-          <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+        <button type="button" class="menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobileDrawer">
+          Menu
         </button>
       </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileSectionMenu" aria-hidden="true" inert role="dialog" aria-modal="true"
-      aria-label="Section Navigation">
-      <div class="mobile-backdrop" id="mobileMenuBackdrop" tabindex="-1"></div>
-      <div class="mobile-sheet">
-        <div class="mobile-top">
-          <span class="mono mobile-label">Sections</span>
-          <button type="button" class="mobile-close" id="mobileMenuClose" aria-label="Close navigation">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <ul class="mobile-list" role="list">
-          <li><a href="#hero" class="mobile-link active" data-section="hero" aria-current="location"><span
-                class="mono">01</span><span class="mobile-title">Home</span><span
-                class="mono mobile-tag">Overview</span></a></li>
-          <li><a href="#work" class="mobile-link" data-section="work"><span class="mono">02</span><span
-                class="mobile-title">Work</span><span class="mono mobile-tag">4 Projects</span></a></li>
-          <li><a href="#awards" class="mobile-link" data-section="awards"><span class="mono">03</span><span
-                class="mobile-title">Podium</span><span class="mono mobile-tag">Hackathons</span></a></li>
-          <li><a href="#about" class="mobile-link" data-section="about"><span class="mono">04</span><span
-                class="mobile-title">About</span><span class="mono mobile-tag">Philosophy</span></a></li>
-          <li><a href="#contact" class="mobile-link" data-section="contact"><span class="mono">05</span><span
-                class="mobile-title">Contact</span><span class="mono mobile-tag">Connect</span></a></li>
-        </ul>
-        <a href="Arjun_Singh_Resume.pdf" download="Arjun_Singh_Resume.pdf"
-          class="btn btn-primary mobile-cta"><span>Download Official Resume</span><span class="btn-arrow"
-            aria-hidden="true">↗</span></a>
-      </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
-  <main class="page">
-
-    <!-- ============ HERO ============ -->
-    <section id="hero" class="hero" data-section-name="Home" aria-label="Home" tabindex="-1">
-      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
-
-      <div class="container hero-grid">
-        <div class="hero-main" id="heroMain">
-          <p class="eyebrow mono" data-reveal style="--d:0ms">B.Tech Computer Science &amp; Engineering · Class of 2030
-          </p>
-
-          <h1 class="hero-title" aria-label="Arjun Singh. Engineered for performance.">
-            <span class="hero-line" data-split style="--d:150ms">Arjun Singh.</span>
-            <span class="hero-line dim" data-split style="--d:420ms">Engineered for performance.</span>
-          </h1>
-
-          <p class="hero-sub" data-reveal style="--d:900ms">
-            Systems-oriented software engineer and 3-time Hackathon Team Lead bridging <strong>low-level Lua game engine
-              architecture</strong>, <strong>C++ algorithms</strong>, applied mathematical intuition, and <strong>AI
-              prompt pipelines</strong>.
-          </p>
-
-          <div class="hero-actions" data-reveal style="--d:1050ms">
-            <a href="#work" class="btn btn-primary"><span>View Featured Work</span><span class="btn-arrow"
-                aria-hidden="true">↓</span></a>
-            <a href="Arjun_Singh_Resume.pdf" download="Arjun_Singh_Resume.pdf" class="btn btn-ghost"><span>Download
-                Resume</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
-            <a href="https://www.linkedin.com/in/arjun-singh-682453378/" target="_blank" rel="noopener noreferrer"
-              class="btn btn-ghost btn-icon" title="LinkedIn Profile" aria-label="LinkedIn profile"><svg width="15"
-                height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-            <a href="https://unstop.com/u/arjunsin14938" target="_blank" rel="noopener noreferrer"
-              class="btn btn-ghost btn-icon" title="Unstop Profile" aria-label="Unstop profile"><svg width="15"
-                height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M12 7v5l3 3"></path>
-                <path d="M7 12h2"></path>
-                <path d="M15 12h2"></path>
-              </svg></a>
-          </div>
-        </div>
-
-        <!-- Profile card. Every line restates facts already on this page. -->
-        <aside class="idcard-wrap" id="heroCard" aria-label="Profile summary" data-reveal style="--d:1100ms">
-          <div class="idcard-stage" id="idcardStage">
-            <span class="ghost g2" aria-hidden="true"></span>
-            <span class="ghost g1" aria-hidden="true"></span>
-            <div class="idcard cut">
-              <div class="cut-in">
-                <div class="ic-head">
-                  <span class="ic-monogram serif" aria-hidden="true">AS</span>
-                  <div class="ic-who">
-                    <strong class="serif">Arjun Singh</strong>
-                    <span class="mono">Systems Engineer · RIET Jaipur</span>
-                  </div>
-                </div>
-
-                <p class="ic-label mono"><span>Core disciplines</span><span>04</span></p>
-                <ul class="ic-list">
-                  <li style="--i:0"><a class="ic-row" href="#work"><span class="ic-n mono">01</span><span
-                        class="ic-t"><b>Luau</b><em class="mono">Metatables · remote events</em></span><span
-                        class="ic-go" aria-hidden="true">↗</span></a></li>
-                  <li style="--i:1"><a class="ic-row" href="#work"><span class="ic-n mono">02</span><span
-                        class="ic-t"><b>C++20</b><em class="mono">Arena allocators · BST</em></span><span class="ic-go"
-                        aria-hidden="true">↗</span></a></li>
-                  <li style="--i:2"><a class="ic-row" href="#work"><span class="ic-n mono">03</span><span
-                        class="ic-t"><b>LLM pipelines</b><em class="mono">Context compression · schemas</em></span><span
-                        class="ic-go" aria-hidden="true">↗</span></a></li>
-                  <li style="--i:3"><a class="ic-row" href="#awards"><span class="ic-n mono">04</span><span
-                        class="ic-t"><b>Competitive</b><em class="mono">SIH internal · Top 5 of 40+</em></span><span
-                        class="ic-go" aria-hidden="true">↗</span></a></li>
-                </ul>
-
-                <p class="chip"><i aria-hidden="true"></i>Open to hackathon teams &amp; early-career roles</p>
-              </div>
-            </div>
-          </div>
-        </aside>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" inert role="dialog" aria-modal="true"
+    aria-label="Mobile Navigation">
+    <div class="drawer-backdrop" id="mobileBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-top">
+        <span class="mono">Index</span>
+        <button type="button" class="drawer-close" id="mobileCloseBtn" aria-label="Close menu">✕</button>
       </div>
+      <div class="drawer-links">
+        <a href="#eclipse" class="drawer-link">Shipped Products</a>
+        <a href="#thesis" class="drawer-link">Pinned Product Thesis</a>
+        <a href="#craft" class="drawer-link">Interactive Systems Bento</a>
+        <a href="#about" class="drawer-link">Approach &amp; Portrait</a>
+        <a href="#podium" class="drawer-link">Hackathon Podium</a>
+        <a href="#contact" class="drawer-link">Contact</a>
+        <a href="Arjun_Singh_Resume.pdf" download="Arjun_Singh_Resume.pdf" class="drawer-link">Resume PDF ↗</a>
+      </div>
+    </div>
+  </div>
 
-      <!-- Status strip: plain bordered cells -->
-      <div class="container hero-foot">
-        <div class="cells cells-4" data-reveal style="--d:1350ms">
-          <div class="cell"><span class="cell-k mono">Role</span><span class="cell-v"><span class="status-dot"></span>
-              3x Hackathon Team Lead</span></div>
-          <div class="cell"><span class="cell-k mono">Result</span><span class="cell-v"><span class="status-dot"></span>
-              Smart India Hackathon Top 5</span></div>
-          <a class="cell cell-link" href="https://unstop.com/u/arjunsin14938" target="_blank"
-            rel="noopener noreferrer"><span class="cell-k mono">Profile</span><span class="cell-v">Unstop: arjunsin14938
-              <span class="cell-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="cell cell-link" href="https://www.linkedin.com/in/arjun-singh-682453378/" target="_blank"
-            rel="noopener noreferrer"><span class="cell-k mono">Profile</span><span class="cell-v">LinkedIn: arjun-singh
-              <span class="cell-arrow" aria-hidden="true">↗</span></span></a>
+  <main id="mainContent">
+
+    <!-- ============ 01. CENTERED 3D SPIKE & BRONZE WAVE HERO ============ -->
+    <section class="hero" id="top" tabindex="-1">
+      <div class="hero-bg-layer" data-parallax="0.14" aria-hidden="true">
+        <img src="assets/bg-charcoal-mustard-spikes.jpg" alt="" loading="eager" decoding="async" />
+      </div>
+      <canvas id="heroWaveCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-center">
+        <h1 class="hero-title">
+          <span class="hero-line" style="--d:0ms">
+            <span class="font-arch">Crafting</span>
+            <span class="hero-rotator" id="heroRotator" aria-live="off"><em
+                class="rotator-word is-active">products</em></span>
+          </span>
+          <span class="hero-line" style="--d:90ms">
+            <span class="hero-plain">that</span> <em>feel inevitable.</em>
+          </span>
+        </h1>
+
+        <p class="hero-sub hero-reveal" style="--d:180ms">
+          Aspiring Product Manager &amp; software engineer turning <strong>user hesitation into clarity</strong>
+          across shipped AI utilities, spatial 3D worlds, and Python backend systems.
+        </p>
+
+        <div class="hero-actions hero-reveal" style="--d:260ms">
+          <a href="#eclipse" class="btn btn-ivory">Explore Products ↓</a>
+          <a href="#craft" class="btn btn-ghost">Interactive Systems Bento</a>
         </div>
-        <div class="scroll-cue mono" aria-hidden="true"><span>Scroll</span><i></i></div>
+
+        <div class="hero-metrics hero-reveal" style="--d:440ms" aria-label="Key product and engineering metrics">
+          <div class="metric-cell">
+            <span class="metric-value" data-count="5" data-prefix="" data-suffix="">5</span>
+            <span class="mono metric-label">Shipped Products</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value" data-count="45" data-prefix="<" data-suffix="ms">&lt;45ms</span>
+            <span class="mono metric-label">Luau State Sync</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value" data-count="38" data-prefix="-" data-suffix="%">-38%</span>
+            <span class="mono metric-label">Client RAM Cut</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value" data-count="3" data-prefix="" data-suffix="×">3×</span>
+            <span class="mono metric-label">Technical Team Lead</span>
+          </div>
+        </div>
+
+        <a href="#eclipse" class="scroll-cue mono" aria-label="Scroll to shipped products">
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+          Scroll to ignite
+        </a>
       </div>
     </section>
 
-    <!-- ============ STACK BANNER ============ -->
-    <section class="stack" id="ticker" aria-label="Core Engineering Disciplines">
-      <div class="stack-bg" aria-hidden="true"></div>
-      <div class="container stack-in">
-        <div class="stack-copy">
-          <h2 class="stack-title" data-split aria-label="Whatever the stack, it ships engineered.">Whatever the stack,
-            it ships engineered.</h2>
-          <a href="#work" class="btn btn-ghost-w stack-btn" data-reveal><span>View work</span><span class="btn-arrow"
-              aria-hidden="true">↓</span></a>
-        </div>
-        <div class="stack-rows" role="list">
-          <div class="st-row st-left">
-            <div class="st-track">
-              <div class="st-set"><span class="st-item"><i class="st-tile mono" aria-hidden="true">Lu</i><span
-                    class="st-cap mono">Advanced Luau Metatables</span></span><span class="st-item"><i
-                    class="st-tile mono" aria-hidden="true">RE</i><span class="st-cap mono">Client-Server
-                    RemoteEvents</span></span><span class="st-item"><i class="st-tile mono"
-                    aria-hidden="true">3D</i><span class="st-cap mono">Spatial 3D Engine Architecture</span></span><span
-                  class="st-item"><i class="st-tile mono" aria-hidden="true">∑</i><span class="st-cap mono">Discrete
-                    Math &amp; Graph Theory</span></span></div>
-            </div>
+    <!-- ============ SCROLL-DRIVEN KINETIC STATEMENT BAND ============ -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span class="font-arch">Product Discovery</span><span class="dot">✦</span>
+        <span><em>Obsidian Precision</em></span><span class="dot">✦</span>
+        <span class="font-arch">Gemini Flash</span><span class="dot">✦</span>
+        <span><em>Three.js / WebGL2</em></span><span class="dot">✦</span>
+        <span class="font-arch">Python Systems</span><span class="dot">✦</span>
+        <span><em>0-to-1 Execution</em></span><span class="dot">✦</span>
+        <span class="font-arch">Product Discovery</span><span class="dot">✦</span>
+        <span><em>Obsidian Precision</em></span><span class="dot">✦</span>
+        <span class="font-arch">Gemini Flash</span><span class="dot">✦</span>
+        <span><em>Three.js / WebGL2</em></span><span class="dot">✦</span>
+        <span class="font-arch">Python Systems</span><span class="dot">✦</span>
+        <span><em>0-to-1 Execution</em></span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ============ 01. ECLIPSE TRIANGLE FLOATING PROJECT SCOPE (#eclipse) ============ -->
+    <section class="eclipse-section" id="eclipse" tabindex="-1" aria-labelledby="eclipse-title" data-hide-dial>
+      <div class="eclipse-stage-wrap">
+        <canvas id="eclipseCanvas" class="eclipse-canvas"
+          aria-label="Interactive brushed bronze eclipse triangle shader"></canvas>
+
+        <div class="eclipse-hud container">
+          <div class="eclipse-head">
+            <p class="mono section-kicker">01 / Shipped Products · Interactive Scope</p>
+            <h2 id="eclipse-title" class="eclipse-heading">Every build <em>radiates</em> from one core.</h2>
           </div>
-          <div class="st-row st-right">
-            <div class="st-track">
-              <div class="st-set"><span class="st-item"><i class="st-tile mono" aria-hidden="true">C++</i><span
-                    class="st-cap mono">C++20 Arena Allocators</span></span><span class="st-item"><i
-                    class="st-tile mono" aria-hidden="true">O(n)</i><span class="st-cap mono">O(n log n) Complexity
-                    Bounds</span></span><span class="st-item"><i class="st-tile mono" aria-hidden="true">CW</i><span
-                    class="st-cap mono">Context-Window Compression</span></span><span class="st-item"><i
-                    class="st-tile mono" aria-hidden="true">SV</i><span class="st-cap mono">Strict Server State
-                    Validation</span></span></div>
-            </div>
+
+          <div class="eclipse-foot">
+            <span class="mono">01 · Discovery</span>
+            <button type="button" class="eclipse-scope-btn mono" id="eclipseScopeBtn" aria-pressed="false">
+              Emerge Projects ✦
+            </button>
+            <span class="mono">02 · Systems &amp; 03 · Velocity</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ============ METRICS ============ -->
-    <section class="metrics" aria-label="Highlights">
-      <div class="container">
-        <div class="cells cells-4">
-          <div class="cell cell-metric" data-reveal style="--d:0ms">
-            <span class="metric-num"><span data-count="3">3</span><em>×</em></span>
-            <span class="metric-label mono">Hackathons led as technical team lead</span>
-          </div>
-          <div class="cell cell-metric" data-reveal style="--d:90ms">
-            <span class="metric-num"><em>Top </em><span data-count="5">5</span></span>
-            <span class="metric-label mono">Smart India Hackathon, internal round (40+ teams)</span>
-          </div>
-          <div class="cell cell-metric" data-reveal style="--d:180ms">
-            <span class="metric-num"><span data-count="36">36</span><em>h</em></span>
-            <span class="metric-label mono">Production sprints under hard deadlines</span>
-          </div>
-          <div class="cell cell-metric" data-reveal style="--d:270ms">
-            <span class="metric-num"><span data-count="65">65</span><em>%</em></span>
-            <span class="metric-label mono">Intake speedup from the prompt pipeline</span>
-          </div>
-        </div>
+      <!-- 5 Pure Floating Project Thumbnails Emerging Smoothly From the Triangle -->
+      <div class="eclipse-orbit" id="eclipseOrbit" aria-label="Interactive floating shipped products">
+        <button type="button" class="eclipse-node" data-case="0" data-aim-x="-0.22" data-aim-y="0.08"
+          aria-label="Inbox Quest — more info"
+          style="--tx: clamp(-400px, -27vw, -240px); --ty: clamp(-185px, -19vh, -138px); --stagger: 40ms; --float-dur: 5.4s; --float-delay: -0.6s;">
+          <span class="node-float">
+            <img class="node-thumb" src="assets/inbox-hero.png" alt="" />
+            <span class="node-caption">
+              <span class="node-name">Inbox Quest</span>
+              <span class="mono node-more">More info ↗</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="eclipse-node" data-case="1" data-aim-x="0.19" data-aim-y="0.08"
+          aria-label="PaiGen AI — more info"
+          style="--tx: clamp(240px, 27vw, 400px); --ty: clamp(-185px, -19vh, -138px); --stagger: 120ms; --float-dur: 6.1s; --float-delay: -2.1s;">
+          <span class="node-float">
+            <img class="node-thumb" src="assets/paigen-product-3d.jpg" alt="" />
+            <span class="node-caption">
+              <span class="node-name">PaiGen AI</span>
+              <span class="mono node-more">More info ↗</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="eclipse-node" data-case="2" data-aim-x="-0.25" data-aim-y="-0.09"
+          aria-label="Wi-Fi Boost Guard — more info"
+          style="--tx: clamp(-500px, -34vw, -300px); --ty: clamp(72px, 10vh, 118px); --stagger: 200ms; --float-dur: 5.8s; --float-delay: -1.4s;">
+          <span class="node-float">
+            <img class="node-thumb" src="assets/wifi-hero.jpg" alt="" />
+            <span class="node-caption">
+              <span class="node-name">Wi-Fi Boost Guard</span>
+              <span class="mono node-more">More info ↗</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="eclipse-node" data-case="3" data-aim-x="0.21" data-aim-y="-0.11"
+          aria-label="ASC Spatial 3D — more info"
+          style="--tx: clamp(300px, 34vw, 500px); --ty: clamp(72px, 10vh, 118px); --stagger: 280ms; --float-dur: 6.4s; --float-delay: -3.2s;">
+          <span class="node-float">
+            <img class="node-thumb" src="assets/asc-hero.png" alt="" />
+            <span class="node-caption">
+              <span class="node-name">ASC Spatial 3D</span>
+              <span class="mono node-more">More info ↗</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="eclipse-node" data-case="4" data-aim-x="0.0" data-aim-y="-0.20"
+          aria-label="Python AI Pipelines — more info"
+          style="--tx: 0px; --ty: clamp(275px, 34vh, 320px); --stagger: 360ms; --float-dur: 5.6s; --float-delay: -2.7s;">
+          <span class="node-float">
+            <img class="node-thumb" src="assets/python-pipeline-3d.jpg" alt="" />
+            <span class="node-caption">
+              <span class="node-name">Python AI Pipelines</span>
+              <span class="mono node-more">More info ↗</span>
+            </span>
+          </span>
+        </button>
       </div>
     </section>
 
-    <!-- ============ WORK ============ -->
-    <section id="work" class="section work" data-section-name="Work" aria-label="Work" tabindex="-1">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-label mono" data-reveal><span>02</span> Selected Work</p>
-          <h2 class="section-title" data-split aria-label="Built with systems-level discipline.">Built with
-            systems-level discipline.</h2>
-        </header>
+    <!-- ============ 03. PINNED SCROLL-STORY THESIS BAND (DESIGN.md §5.2 & §5.3) ============ -->
+    <section class="pin-story" id="thesis" tabindex="-1" aria-labelledby="thesis-title" data-hide-dial>
+      <div class="pin-media-wrap" aria-hidden="true">
+        <img class="pin-media" src="assets/bg-charcoal-mustard-ribbon.jpg" alt="" loading="lazy" decoding="async" />
+        <div class="pin-scrim"></div>
+      </div>
 
-        <div class="projects" id="projects">
+      <div class="pin-copy">
+        <p class="mono section-kicker">02 / Scroll Thesis</p>
+        <h2 id="thesis-title" class="pin-headline reveal">
+          Every stalled product hides a <em>trust bottleneck.</em>
+        </h2>
+        <p class="light-paragraph light">
+          Great product management is never decorating screens with extra toggles. It is finding the exact second a user
+          hesitates, cutting five unnecessary branches, owning the hardest engineering spike in Python or WebGL, and
+          shipping something calm enough to trust live under pressure.
+        </p>
+        <p class="pin-callout reveal">
+          Fewer abstractions. <em>Sharper craft.</em>
+        </p>
+      </div>
+    </section>
 
-          <!-- PROJECT 01: INBOX QUEST -->
-          <article class="project" style="--k:0">
-            <div class="project-box">
-              <div class="project-bar mono">
-                <span class="project-idx">01 / 04</span>
-                <span class="project-kind">React 18 · Express · Gemini 3.8 Flash · Reversible Journal</span>
+    <!-- ============ 04. INTERACTIVE OBSIDIAN & BRONZE BENTO ARCHITECTURE (#craft) ============ -->
+    <section class="section craft-section" id="craft" tabindex="-1" aria-labelledby="craft-title" data-hide-dial>
+      <div class="container section-front">
+        <div class="section-top reveal">
+          <div>
+            <p class="mono section-kicker">03 / Interactive Systems Bento</p>
+            <h2 id="craft-title" class="section-title">How <span class="font-arch">systems</span> &amp; <em>agents</em>
+              interlock</h2>
+          </div>
+          <span class="mono pipeline-status">Hover or tap any card · Physics enabled</span>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Tall Card 1: 90-Degree Isometric Page-Peel Blueprint in Brushed Bronze -->
+          <article class="bento-card bento-backends" id="backendsCard" tabindex="0"
+            aria-label="Systems Blueprint: hover or tap to peel open architecture layer">
+            <div class="blueprint-layer" id="blueprintLayer">
+              <div class="service-pill pill-daemon">
+                <span>&lt;45ms Luau Sync</span>
               </div>
-              <div class="project-body">
-                <div class="project-copy">
-                  <h3 class="work-title">Inbox Quest.<span class="work-sub">Gamified email triage &amp; AI
-                      assistant.</span></h3>
-                  <p class="work-desc">
-                    An end-to-end full-stack platform transforming chaotic inbox workloads into a turn-based retro boss
-                    combat. Integrated with Gemini 3.8 Flash for sub-second thread summarization and smart VIP draft
-                    generation, backed by a 100% reversible transaction journal with zero permanent deletions.
-                  </p>
-                  <div class="link-stack">
-                    <a href="https://indexquest.vercel.app/" target="_blank" rel="noopener noreferrer"
-                      class="text-link"><span>Play live demo</span><i aria-hidden="true">↗</i></a>
-                    <a href="https://github.com/wdymarjun" target="_blank" rel="noopener noreferrer"
-                      class="text-link"><span>Inspect source code</span><i aria-hidden="true">↗</i></a>
-                  </div>
-                </div>
-
-                <div class="project-visual">
-                  <div class="visual-card" id="inboxQuestBentoMedia" role="button" tabindex="0"
-                    aria-label="Expand image: Inbox Quest" data-project-index="0"
-                    data-modal-img="inbox_quest_preview.jpg"
-                    data-modal-title="Inbox Quest — Gamified Email RPG &amp; Autonomous Assistant"
-                    data-modal-subtitle="React 18 · Express · Gemini 3.8 Flash · Reversible Journal"
-                    data-modal-desc="Enterprise-grade email triage game converting chaotic inbox workloads into boss battle combat encounters. Featuring real-time Gemini 3.8 Flash intelligence and 100% reversible non-destructive archiving."
-                    data-modal-repo="https://github.com/wdymarjun"
-                    data-modal-specs='[{"label":"Live App","val":"indexquest.vercel.app"},{"label":"Safety Guarantee","val":"0 Deletions / 100% Safe"},{"label":"AI Model","val":"Gemini 3.8 Flash"},{"label":"Engine FPS","val":"60 FPS Canvas"}]'>
-                    <div class="visual-frame">
-                      <img id="inboxQuestBentoImg" src="inbox_quest_preview.jpg" alt="Inbox Quest Dashboard"
-                        loading="lazy" decoding="async">
-                    </div>
-                    <span class="expand-badge mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <polyline points="9 21 3 21 3 15"></polyline>
-                        <line x1="21" y1="3" x2="14" y2="10"></line>
-                        <line x1="3" y1="21" x2="10" y2="14"></line>
-                      </svg>Expand</span>
-                  </div>
-                  <div class="thumbs" id="inboxGalleryStrip">
-                    <button type="button" class="thumb active" data-img="inbox_quest_preview.jpg"
-                      data-title="Inbox Quest — App Dashboard &amp; Email Roster"
-                      data-desc="Complete inbox overview with real-time email health meter, unread email triage cards, and one-click reversible batch actions."><span
-                        class="mono">Dashboard</span></button>
-                    <button type="button" class="thumb" data-img="inbox_quest_gameplay.jpg"
-                      data-title="Inbox Quest — Retro RPG Boss Battle"
-                      data-desc="Canvas-powered retro RPG encounter where unread emails manifest as animated monsters. Clear emails via spell attacks to restore inbox peace."><span
-                        class="mono">Boss Battle</span></button>
-                  </div>
-                </div>
+              <div class="service-pill pill-queue">
+                <span>Gemini Flash Contracts</span>
               </div>
+              <div class="service-pill pill-backend">
+                <span>Python AsyncIO Pipelines</span>
+              </div>
+            </div>
+
+            <svg class="peel-svg peel-ao-svg" id="peelAoSvg" aria-hidden="true">
+              <defs>
+                <clipPath id="revealClip">
+                  <polygon id="revealClipPoly" points="0,0 0,0 0,0" />
+                </clipPath>
+                <linearGradient id="creaseAoGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="rgba(10, 11, 14, 0.84)" />
+                  <stop offset="38%" stop-color="rgba(15, 16, 20, 0.36)" />
+                  <stop offset="100%" stop-color="rgba(15, 16, 20, 0)" />
+                </linearGradient>
+              </defs>
+              <polygon id="creaseAoPoly" points="0,0 0,0 0,0" fill="url(#creaseAoGrad)" clip-path="url(#revealClip)" />
+            </svg>
+
+            <svg class="peel-svg peel-flap-svg" id="peelFlapSvg" aria-hidden="true">
+              <defs>
+                <filter id="flapShadow" x="-35%" y="-35%" width="170%" height="170%">
+                  <feDropShadow dx="-8" dy="-6" stdDeviation="14" flood-color="#07080a" flood-opacity="0.92" />
+                </filter>
+                <linearGradient id="flapGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0c0d10" />
+                  <stop offset="24%" stop-color="#382c0e" />
+                  <stop offset="58%" stop-color="#191a20" />
+                  <stop offset="100%" stop-color="#121318" />
+                </linearGradient>
+              </defs>
+              <polygon id="flapPoly" points="0,0 0,0 0,0" fill="url(#flapGrad)" stroke="rgba(220, 166, 31, 0.42)"
+                stroke-width="1" stroke-linejoin="round" filter="url(#flapShadow)" />
+              <line id="creaseHighlight" x1="0" y1="0" x2="0" y2="0" stroke="rgba(255, 255, 255, 0.56)"
+                stroke-width="1" />
+            </svg>
+
+            <div class="bento-copy">
+              <span class="mono bento-tag">01 · Systems Under The Hood</span>
+              <h3 class="bento-title">Product UI meets <em>bare metal</em></h3>
+              <p class="bento-desc">Peel back any surface to reveal deterministic state engines, socket probes, and
+                Python async workers.</p>
             </div>
           </article>
 
-          <!-- PROJECT 02: ASC (A SATANIC CHURCH) -->
-          <article class="project" style="--k:1">
-            <div class="project-box">
-              <div class="project-bar mono">
-                <span class="project-idx">02 / 04</span>
-                <span class="project-kind">Roblox experience · Gothic environments · In-game AI educator</span>
-              </div>
-              <div class="project-body">
-                <div class="project-copy">
-                  <div class="asc-brand">
-                    <img src="asc-icon.png" alt="ASC emblem" loading="lazy" decoding="async">
-                    <span>
-                      <span class="asc-over mono">Featured Roblox world</span>
-                      <span class="asc-name">ASC · A Satanic Church</span>
-                    </span>
-                  </div>
-                  <h3 class="work-title">ASC (A Satanic Church).<span class="work-sub">A Gothic world built to
-                      explore.</span></h3>
-                  <p class="work-desc">
-                    Explore a torch-lit cathedral, ASC&apos;s Education Hall, the Grand Library, and an old cemetery.
-                    The experience also features the Archivist, an AI educator presented in-game as available 24/7.
-                  </p>
-                  <p class="work-meta mono">Cathedral · Education Hall · Grand Library · Old Cemetery · AI educator</p>
-                  <div class="link-stack">
-                    <a href="https://www.roblox.com/games/91131584470075/ASC-A-Satanic-Church" target="_blank"
-                      rel="noopener noreferrer" class="text-link"><span>Play ASC on Roblox</span><i
-                        aria-hidden="true">↗</i></a>
-                    <a href="https://asc-a-satanic-church.vercel.app/" target="_blank" rel="noopener noreferrer"
-                      class="text-link"><span>Visit the live website</span><i aria-hidden="true">↗</i></a>
-                  </div>
+          <!-- Top Right Card 2: Staggered Agent Reasoning Bubbles -->
+          <article class="bento-card bento-agents" id="agentsCard" tabindex="0"
+            aria-label="AI Orchestration: structured reasoning pipelines over loose chat">
+            <div class="chat-stage" aria-hidden="true">
+              <div class="chat-row is-user">
+                <div class="chat-bubble">
+                  <span class="mention">@paigen-agent</span> Compress context &amp; triage batch #04.
                 </div>
-
-                <div class="project-visual">
-                  <div class="visual-card" id="ascMediaMain" role="button" tabindex="0" aria-label="Expand image: ASC"
-                    data-project-index="1" data-modal-img="asc_main_preview.jpg"
-                    data-modal-title="ASC — A Satanic Church"
-                    data-modal-subtitle="Roblox experience · Gothic environments · In-game AI educator"
-                    data-modal-desc="Explore the cathedral, ASC's Education Hall, the Grand Library, and the old cemetery. Meet the Archivist, an AI educator described in-game as available 24/7."
-                    data-modal-repo="https://github.com/wdymarjun"
-                    data-modal-specs='[{"label":"Platform","val":"Roblox"},{"label":"World","val":"Gothic cathedral"},{"label":"Explore","val":"Education Hall &amp; Grand Library"},{"label":"Featured character","val":"The Archivist"}]'>
-                    <div class="visual-frame">
-                      <img id="ascMainImg" src="asc_main_preview.jpg" alt="ASC Gothic Horror Cathedral" loading="lazy"
-                        decoding="async">
-                    </div>
-                    <span class="expand-badge mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <polyline points="9 21 3 21 3 15"></polyline>
-                        <line x1="21" y1="3" x2="14" y2="10"></line>
-                        <line x1="3" y1="21" x2="10" y2="14"></line>
-                      </svg>Expand</span>
-                  </div>
-                  <div class="thumbs" id="ascGalleryStrip">
-                    <button type="button" class="thumb active" data-img="asc_main_preview.jpg"
-                      data-title="ASC — A Satanic Church"
-                      data-desc="A view across the candlelit cathedral nave toward the organ and sanctuary."><span
-                        class="mono">Cathedral Nave</span></button>
-                    <button type="button" class="thumb" data-img="asc_ai_educator.jpg"
-                      data-title="The Archivist · AI educator"
-                      data-desc="The Archivist stands in the cathedral as an AI educator, described in-game as available 24/7."><span
-                        class="mono">AI Educator NPC</span></button>
-                    <button type="button" class="thumb" data-img="asc_ai_dialog.jpg" data-title="ASC · Archive dialog"
-                      data-desc="An in-game dialogue interface for asking the Archivist about the archive and its contents."><span
-                        class="mono">Archive Dialog</span></button>
-                    <button type="button" class="thumb" data-img="asc-baphomet.jpg"
-                      data-title="Baphomet in the cathedral"
-                      data-desc="The winged Baphomet figure at the center of the candlelit cathedral."><span
-                        class="mono">Baphomet</span></button>
-                    <button type="button" class="thumb" data-img="asc-education-hall.webp"
-                      data-title="ASC's Education Hall"
-                      data-desc="The vaulted Education Hall, with a rose window, Gothic arches, and deep-red sanctuary."><span
-                        class="mono">Education Hall</span></button>
-                    <button type="button" class="thumb" data-img="asc-old-cemetery.webp" data-title="The old cemetery"
-                      data-desc="Headstones and a winged statue among the rain-dark woodland grounds."><span
-                        class="mono">Old Cemetery</span></button>
-                  </div>
+              </div>
+              <div class="chat-row is-agent">
+                <div class="chat-avatar-spacer"></div>
+                <div class="chat-bubble">
+                  25 threads triaged in 1.4s. Zero destructive edits committed.
+                </div>
+              </div>
+              <div class="chat-row is-agent">
+                <div class="chat-avatar">
+                  <span>A</span>
+                </div>
+                <div class="chat-bubble">
+                  Snapshot checkpoint #42 saved to undo journal. Ready for live review.
                 </div>
               </div>
             </div>
-          </article>
 
-          <!-- PROJECT 03: C++20 SYSTEMS ARCHITECTURE -->
-          <article class="project" style="--k:2">
-            <div class="project-box">
-              <div class="project-bar mono">
-                <span class="project-idx">03 / 04</span>
-                <span class="project-kind">Modern C++ · Memory Profiling · Algorithmic Complexity</span>
-              </div>
-              <div class="project-body">
-                <div class="project-copy">
-                  <h3 class="work-title">C++20 Systems Architecture.<span class="work-sub">Memory allocators &amp;
-                      algorithmic bounds.</span></h3>
-                  <p class="work-desc">
-                    Core data structures and memory subsystems engineered from scratch in modern C++20. Designed
-                    contiguous arena pool allocators and self-balancing binary search trees with explicit pointer
-                    management, eliminating heap fragmentation and enforcing strict O(n log n) asymptotic bounds.
-                  </p>
-                  <div class="link-stack">
-                    <a href="https://github.com/wdymarjun" target="_blank" rel="noopener noreferrer"
-                      class="text-link"><span>Inspect C++ implementation</span><i aria-hidden="true">↗</i></a>
-                  </div>
-                </div>
-
-                <div class="project-visual">
-                  <div class="visual-card" role="button" tabindex="0"
-                    aria-label="Expand image: C++ Systems Architecture" data-project-index="2"
-                    data-modal-img="cpp_preview.jpg" data-modal-title="C++ Systems &amp; Memory Allocation Architecture"
-                    data-modal-subtitle="Modern C++ · Memory Profiling · Algorithmic Complexity"
-                    data-modal-desc="Hardware-level memory visualization displaying contiguous pool block allocations, binary search tree balancing logic, and cache hit/miss analytics. Designed to eliminate heap fragmentation and enforce strict O(n log n) operational bounds."
-                    data-modal-repo="https://github.com/wdymarjun"
-                    data-modal-specs='[{"label":"Time Complexity","val":"O(n log n)"},{"label":"Heap Fragmentation","val":"0%"},{"label":"Memory Pool","val":"Custom Arena"},{"label":"Language","val":"C++20"}]'>
-                    <div class="visual-frame">
-                      <img src="cpp_preview.jpg" alt="C++ Systems Architecture Visualization" loading="lazy"
-                        decoding="async">
-                    </div>
-                    <span class="expand-badge mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <polyline points="9 21 3 21 3 15"></polyline>
-                        <line x1="21" y1="3" x2="14" y2="10"></line>
-                        <line x1="3" y1="21" x2="10" y2="14"></line>
-                      </svg>Expand</span>
-                  </div>
-                </div>
-              </div>
+            <div class="bento-copy">
+              <span class="mono bento-tag">02 · Decision Contracts</span>
+              <h3 class="bento-title">Typed AI <em>workflows</em></h3>
+              <p class="bento-desc">Deterministic schemas over conversational drift — safe undo guarantees built in.</p>
             </div>
           </article>
 
-          <!-- PROJECT 04: COMPETITIVE HACKATHONS & PROTOTYPES -->
-          <article class="project" style="--k:3">
-            <div class="project-box">
-              <div class="project-bar mono">
-                <span class="project-idx">04 / 04</span>
-                <span class="project-kind">3x Technical Team Lead · SIH Top 5 · HackPulse Finalist · Pitchathon Runner-Up</span>
-              </div>
-              <div class="project-body">
-                <div class="project-copy">
-                  <h3 class="work-title">Competitive Hackathons.<span class="work-sub">Rapid prototyping, system defense &amp; leadership.</span></h3>
-                  <p class="work-desc">
-                    Directed engineering sprints across 3 national hackathons (Smart India Hackathon Top 5, HackPulse Finalist, Pitchathon 2nd Runner-Up). Led cross-functional engineering teams under strict 24- to 36-hour deadlines: engineered MILAN (AI-Assisted Disaster Coordination) with deterministic intake pipelines, led team Dronacharya.io to 2nd Runner-Up at Pitchathon, and qualified Top 5 of 40+ teams in the SIH internal round.
-                  </p>
-                  <p class="work-meta mono">Ceremony Video · Stage Awards · MILAN AI Deck · Sprint Work · HackPulse Top 10</p>
-                  <div class="link-stack">
-                    <a href="#awards" class="text-link"><span>View podium verification</span><i aria-hidden="true">↓</i></a>
-                    <a href="https://github.com/wdymarjun" target="_blank" rel="noopener noreferrer"
-                      class="text-link"><span>Inspect hackathon repositories</span><i aria-hidden="true">↗</i></a>
-                  </div>
-                </div>
-
-                <div class="project-visual">
-                  <div class="visual-card" role="button" tabindex="0"
-                    id="hackathonMediaMain"
-                    aria-label="Expand media: Hackathon Stage Award" data-project-index="3"
-                    data-modal-img="hackathon_award_stage.jpg"
-                    data-modal-title="Competitive Hackathons — Team Leadership &amp; Podium"
-                    data-modal-subtitle="Smart India Hackathon Top 5 · HackPulse Finalist · Pitchathon 2nd Runner-Up"
-                    data-modal-desc="Directed engineering sprints across 3 hackathons. Led team Dronacharya.io to 2nd Runner-Up, architected MILAN disaster coordination AI, and qualified Top 5 of 40+ college teams in the SIH internal round."
-                    data-modal-repo="https://github.com/wdymarjun"
-                    data-modal-specs='[{"label":"Role","val":"3x Technical Team Lead"},{"label":"SIH Internal","val":"College Top 5 / 40+"},{"label":"Pitchathon","val":"2nd Runner-Up"},{"label":"HackPulse","val":"Top 10 Finalist"}]'>
-                    <div class="visual-frame">
-                      <video id="hackathonMainVideo" class="visual-media-video" src="hackathon_ceremony.mp4" muted playsinline webkit-playsinline="true" loop preload="metadata" style="display: none;"></video>
-                      <img id="hackathonMainImg" src="hackathon_award_stage.jpg" alt="Hackathon Award Ceremony on Stage" loading="lazy" decoding="async">
-                    </div>
-                    <span class="expand-badge mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <polyline points="9 21 3 21 3 15"></polyline>
-                        <line x1="21" y1="3" x2="14" y2="10"></line>
-                        <line x1="3" y1="21" x2="10" y2="14"></line>
-                      </svg>Expand</span>
-                  </div>
-                  <div class="thumbs" id="hackathonGalleryStrip">
-                    <button type="button" class="thumb active" data-img="hackathon_award_stage.jpg" data-title="Stage Award Presentation" data-desc="Arjun Singh receiving award and certificate on stage from jury and academic leadership."><span class="mono">Stage Award</span></button>
-                    <button type="button" class="thumb" data-video="hackathon_ceremony.mp4" data-img="hackathon_video_thumb.jpg" data-title="Live Ceremony Stage Video" data-desc="Stage recording of the live hackathon award presentation and podium celebration."><span class="mono">▶ Ceremony Video</span></button>
-                    <button type="button" class="thumb" data-img="hackathon_runnerup.jpg" data-title="2nd Runner-Up · Team Dronacharya.io" data-desc="2nd Runner-Up podium finish: celebration with team Dronacharya.io and faculty mentors."><span class="mono">2nd Runner-Up</span></button>
-                    <button type="button" class="thumb" data-img="hackathon_milan_deck.jpg" data-title="MILAN · AI Disaster Coordination" data-desc="Technical deck presentation for MILAN: AI-assisted missing-person and relief coordination system."><span class="mono">MILAN AI Deck</span></button>
-                    <button type="button" class="thumb" data-img="hackathon_team_hall.jpg" data-title="Auditorium Delegation &amp; Jury" data-desc="Full hackathon delegation with jury members, college deans, and participating teams."><span class="mono">Full Team</span></button>
-                    <button type="button" class="thumb" data-img="hackathon_sprint.jpg" data-title="36-Hour Open Innovation Sprint" data-desc="Overnight development sprint: dual-laptop workstation tackling Open Innovation and HackX problem statements."><span class="mono">Overnight Sprint</span></button>
-                    <button type="button" class="thumb" data-img="hackathon_shortlist.jpg" data-title="HackPulse Offline Shortlist" data-desc="Official shortlist: 10 teams through to offline round at UEM Jaipur — Born Goated led by Arjun Singh."><span class="mono">HackPulse Top 10</span></button>
-                    <button type="button" class="thumb" data-img="ai_preview.jpg" data-title="Prompt Pipeline Architecture" data-desc="Context-optimized LLM orchestration pipeline with token budget compression."><span class="mono">AI Pipeline</span></button>
-                  </div>
-                </div>
+          <!-- Bottom Right Card 3: Tilted 3D Obsidian Tile Matrix with Bronze Spotlight -->
+          <article class="bento-card bento-sandbox" id="sandboxCard" tabindex="0"
+            aria-label="Isolated Runtime Grid: spatial 3D execution telemetry">
+            <div class="sandbox-viewport" aria-hidden="true">
+              <div class="sandbox-spotlight" id="sandboxSpotlight"></div>
+              <div class="sandbox-grid-wrap">
+                <div class="sandbox-grid" id="sandboxGrid"></div>
               </div>
             </div>
-          </article>
+            <div class="sandbox-text-scrim"></div>
 
+            <div class="bento-copy">
+              <span class="mono bento-tag">03 · Isolated Runtime</span>
+              <h3 class="bento-title">Real-time <em>3D telemetry</em></h3>
+              <p class="bento-desc">Bounded memory budgets, frame-paced shaders, and zero-jank cross-client sync.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ AWARDS ============ -->
-    <section id="awards" class="section awards" data-section-name="Podium" aria-label="Podium" tabindex="-1">
+    <!-- ============ 05. ARCHITECTURAL PORTRAIT & PM APPROACH (#about) ============ -->
+    <section class="section about-section" id="about" tabindex="-1" aria-labelledby="about-title">
       <div class="container">
-        <header class="section-head">
-          <p class="section-label mono" data-reveal><span>03</span> Track Record &amp; Leadership</p>
-          <h2 class="section-title" data-split aria-label="Competitive execution under pressure.">Competitive execution
-            under pressure.</h2>
-        </header>
-
-        <div class="awards-table">
-          <div class="award-head mono" aria-hidden="true">
-            <span>Placement</span><span>Event</span><span>Detail</span><span>Year</span>
-          </div>
-
-          <div class="award-row" data-reveal="row">
-            <div class="award-place">Top 5</div>
-            <div class="award-name">Smart India Hackathon (SIH)<span class="mono">RIET Jaipur · Internal Round</span>
+        <div class="about-grid">
+          <aside class="portrait-col reveal" data-hide-dial>
+            <div class="portrait-frame" data-parallax="0.06">
+              <img src="assets/arjun-portrait.jpg" alt="Portrait of Arjun Singh" loading="lazy" decoding="async" />
+              <span class="corner-tick tl" aria-hidden="true"></span>
+              <span class="corner-tick tr" aria-hidden="true"></span>
+              <span class="corner-tick bl" aria-hidden="true"></span>
+              <span class="corner-tick br" aria-hidden="true"></span>
             </div>
-            <div class="award-detail">Ranked 5th position out of 40+ participating college engineering teams for system
-              feasibility, architectural rigor, and live jury defense.</div>
-            <div class="award-year mono">2026</div>
-          </div>
+            <div class="portrait-meta">
+              <div>
+                <strong class="portrait-name">Arjun Singh</strong>
+                <span class="mono portrait-sub">Product Builder · RIET Jaipur</span>
+              </div>
+              <a href="https://github.com/wdymarjun" target="_blank" rel="noreferrer" class="mono">@wdymarjun ↗</a>
+            </div>
+          </aside>
 
-          <div class="award-row" data-reveal="row">
-            <div class="award-place">4th Place</div>
-            <div class="award-name">HackPulse Hackathon<span class="mono">UEM Jaipur</span></div>
-            <div class="award-detail">Delivered a functional production prototype within 36 hours; successfully defended
-              decoupled client-server architecture before industry judges.</div>
-            <div class="award-year mono">2026</div>
-          </div>
+          <div class="principles-col">
+            <p class="mono section-kicker reveal">04 / Product &amp; Engineering Approach</p>
+            <h2 id="about-title" class="section-title reveal">
+              Where <span class="font-arch">user empathy</span> meets <em>systems truth.</em>
+            </h2>
 
-          <div class="award-row" data-reveal="row">
-            <div class="award-place">2nd Runner-Up</div>
-            <div class="award-name">Pitchathon by Kalshinax<span class="mono">RIET Jaipur</span></div>
-            <div class="award-detail">Recognized for technical viability, go-to-market execution, and architectural
-              clarity for an innovative enterprise solution.</div>
-            <div class="award-year mono">2026</div>
-          </div>
+            <div class="principles-grid">
+              <article class="principle-card spotlight-card reveal">
+                <span class="mono">01 · Product Sense</span>
+                <h3>Start with user anxiety</h3>
+                <p>Whether it’s fear of deleting important emails or opaque Wi-Fi lag, every build leads with a clear
+                  trust hook.</p>
+              </article>
 
-          <div class="award-row" data-reveal="row">
-            <div class="award-place">3x Lead</div>
-            <div class="award-name">Technical Team Lead<span class="mono">Hackathon Circuit</span></div>
-            <div class="award-detail">Directed cross-functional engineering teams across 3 hackathons; owned sprint
-              backlogs, task delegation, and final presentations.</div>
-            <div class="award-year mono">2026</div>
+              <article class="principle-card spotlight-card reveal">
+                <span class="mono">02 · Scope Trade-offs</span>
+                <h3>Cut noise, ship fast</h3>
+                <p>Prioritize one crisp workflow (25-email sprints, one-click DNS presets) over sprawling unshipped
+                  feature checklists.</p>
+              </article>
+
+              <article class="principle-card spotlight-card reveal">
+                <span class="mono">03 · AI &amp; 3D Craft</span>
+                <h3>Bridge UX and low-level code</h3>
+                <p>From Gemini context compression and Three.js shaders to async Python pipelines and &lt;45ms Luau
+                  replication.</p>
+              </article>
+
+              <article class="principle-card spotlight-card reveal">
+                <span class="mono">04 · Sprint Leadership</span>
+                <h3>3× Hackathon Team Lead</h3>
+                <p>Aligning engineers, setting tight backlogs, and defending live product architectures before industry
+                  juries.</p>
+              </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section id="about" class="section about" data-section-name="About" aria-label="About" tabindex="-1">
-      <div class="container">
-        <p class="section-label mono" data-reveal><span>04</span> Background &amp; Philosophy</p>
+    <!-- ============ 06. COMPACT PODIUM LEDGER (#podium) ============ -->
+    <section class="section podium-section" id="podium" tabindex="-1" aria-labelledby="podium-title">
+      <div class="section-bg-layer section-bg-spikes" data-parallax="-0.1" aria-hidden="true">
+        <img src="assets/bg-charcoal-mustard-spikes.jpg" alt="" loading="lazy" decoding="async" />
+      </div>
 
-        <p class="about-lead" id="aboutLead" data-scrub>The deepest understanding of software comes from building
-          systems from scratch.</p>
+      <div class="container section-front">
+        <div class="section-top reveal">
+          <div>
+            <p class="mono section-kicker">05 / Competitive Execution</p>
+            <h2 id="podium-title" class="section-title">Hackathon <span class="font-arch">podium</span> &amp;
+              <em>recognition</em>
+            </h2>
+          </div>
+          <button type="button" class="btn btn-ghost" id="watchCeremonyBtn">
+            ▶ Watch Stage Ceremony
+          </button>
+        </div>
 
-        <div class="cells cells-3 principles">
-          <div class="cell principle" data-reveal style="--d:0ms">
-            <span class="principle-k mono">01 · Fundamentals</span>
-            <p>I am a 1st-year Computer Science engineer at RIET Jaipur. Rather than relying on superficial
-              abstractions, I focus on fundamental mechanics: explicit memory profiling in <strong>C++</strong>,
-              networked replication metatables in <strong>Luau</strong>, and token-compressed inference chains in
-              <strong>LLM workflows</strong>.
+        <div class="podium-cards">
+          <article class="podium-card spotlight-card reveal">
+            <span class="podium-rank mono">Top 5 · 2026</span>
+            <h3>Smart India Hackathon</h3>
+            <p class="podium-place">RIET Jaipur · Internal Round (40+ Teams)</p>
+            <p class="podium-desc">Defined product viability, threat-aware architecture, and live jury defense in 24
+              hours.</p>
+          </article>
+
+          <article class="podium-card spotlight-card reveal">
+            <span class="podium-rank mono">4th Place · 2026</span>
+            <h3>HackPulse Regional</h3>
+            <p class="podium-place">UEM Jaipur · MILAN AI Disaster Relief</p>
+            <p class="podium-desc">Shipped an AI-assisted disaster relief intake &amp; routing prototype in 36 hours.
             </p>
-          </div>
-          <div class="cell principle" data-reveal style="--d:100ms">
-            <span class="principle-k mono">02 · Execution</span>
-            <p>As a 3-time Hackathon Team Lead, I treat hackathons as high-stakes engineering sprints—translating
-              architectural decisions into production-ready software within strict 24- to 48-hour windows.</p>
-          </div>
-          <div class="cell principle" data-reveal style="--d:200ms">
-            <span class="principle-k mono">03 · Mathematics</span>
-            <p>Everything is grounded in mathematical intuition: algorithmic asymptotic bounds (Big-O), discrete
-              structures, spatial geometry, and matrix transformations.</p>
-          </div>
-        </div>
+          </article>
 
-        <div class="cells cells-2 competencies">
-          <div class="cell comp" data-reveal style="--d:0ms">
-            <p class="comp-title mono">Languages &amp; Core</p>
-            <ul class="comp-list">
-              <li>Advanced Lua / Luau <span>Metatables, OOP, RemoteEvents</span></li>
-              <li>Modern C++ <span>Pointers, Memory, STL, DSA</span></li>
-              <li>Roblox Studio Engine <span>Spatial UX, Physics, Anti-Cheat</span></li>
-              <li>Discrete Mathematics <span>Big-O Bounds, Matrix Math</span></li>
-            </ul>
-          </div>
-          <div class="cell comp" data-reveal style="--d:120ms">
-            <p class="comp-title mono">AI &amp; Workflows</p>
-            <ul class="comp-list">
-              <li>Prompt Architecture <span>Chain-of-Thought, Evaluation</span></li>
-              <li>Context Window Tuning <span>Token Budget Compression</span></li>
-              <li>Developer Toolchain <span>Git, GitHub, Linux/CLI, VS Code</span></li>
-              <li>Agile Sprint Planning <span>Hackathon Team Leadership</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="about-cta" data-reveal>
-          <a href="Arjun_Singh_Resume.pdf" download="Arjun_Singh_Resume.pdf" class="btn btn-primary"><span>Download
-              Official Resume</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <article class="podium-card spotlight-card reveal">
+            <span class="podium-rank mono">2nd Runner-Up · 2026</span>
+            <h3>Pitchathon by Kalshinax</h3>
+            <p class="podium-place">RIET Jaipur · Team Dronacharya.io</p>
+            <p class="podium-desc">Owned product positioning, unit economics, and technical execution before industry
+              judges.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section id="contact" class="section contact" data-section-name="Contact" aria-label="Contact" tabindex="-1">
-      <div class="container">
-        <p class="section-label mono" data-reveal><span>05</span> Contact</p>
-        <div class="cta-stage">
-          <div class="cta-bg" aria-hidden="true"></div>
-          <div class="cta-tiles" aria-hidden="true"><i class="cta-tile mono" style="--x:8%;--y:12%;--i:0"
-              aria-hidden="true">Lu</i><i class="cta-tile mono" style="--x:30%;--y:12%;--i:1"
-              aria-hidden="true">3D</i><i class="cta-tile mono" style="--x:50%;--y:17%;--i:2"
-              aria-hidden="true">C++</i><i class="cta-tile mono" style="--x:70%;--y:12%;--i:3"
-              aria-hidden="true">RE</i><i class="cta-tile mono" style="--x:92%;--y:12%;--i:4"
-              aria-hidden="true">O(n)</i><i class="cta-tile mono" style="--x:12%;--y:31%;--i:5"
-              aria-hidden="true">∑</i><i class="cta-tile mono" style="--x:88%;--y:31%;--i:6" aria-hidden="true">SV</i><i
-              class="cta-tile mono" style="--x:8%;--y:46%;--i:7" aria-hidden="true">CW</i><i class="cta-tile mono"
-              style="--x:92%;--y:46%;--i:8" aria-hidden="true">Lu</i><i class="cta-tile mono"
-              style="--x:16%;--y:64%;--i:9" aria-hidden="true">C++</i><i class="cta-tile mono"
-              style="--x:84%;--y:64%;--i:10" aria-hidden="true">3D</i><i class="cta-tile mono"
-              style="--x:8%;--y:80%;--i:11" aria-hidden="true">RE</i><i class="cta-tile mono"
-              style="--x:92%;--y:80%;--i:12" aria-hidden="true">O(n)</i><i class="cta-tile mono"
-              style="--x:30%;--y:92%;--i:13" aria-hidden="true">∑</i><i class="cta-tile mono"
-              style="--x:70%;--y:92%;--i:14" aria-hidden="true">SV</i></div>
-          <div class="cta-copy">
-            <h2 class="contact-title" data-split aria-label="Let’s build something extraordinary.">Let’s build something
-              extraordinary.</h2>
-            <p class="contact-sub" data-reveal>
-              Available for competitive hackathon teams, open-source engineering, and early-career software engineering
-              &amp; technical product roles.
-            </p>
-            <a href="#" id="copyEmailBtn" class="btn btn-primary cta-btn" data-reveal><span id="copyEmailText">Copy
-                Email Address</span><span class="btn-arrow" aria-hidden="true"><svg width="15" height="15"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg></span></a>
+    <!-- ============ 07. MINIMAL SPLIT CONTACT WITH SCULPTURAL BRONZE BACKDROP (#contact) ============ -->
+    <section class="section contact-section" id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <div class="section-bg-layer section-bg-ribbon" data-parallax="-0.12" aria-hidden="true">
+        <img src="assets/bg-charcoal-mustard-ribbon.jpg" alt="" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="container contact-split section-front">
+        <div class="contact-left reveal">
+          <p class="mono section-kicker">06 / Connect · <span id="jaipurClock">Jaipur IST</span></p>
+          <h2 id="contact-title" class="section-title">Let’s build what <span class="font-arch">ships</span>
+            <em>next.</em>
+          </h2>
+          <p class="contact-copy">
+            Open to Product Management internships, Software Engineering roles, and ambitious 0-to-1 product teams.
+          </p>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-ivory" id="copyEmailBtn">
+              <span id="copyEmailText">Copy mail6arjun478@gmail.com</span>
+            </button>
+            <a href="Arjun_Singh_Resume.pdf" download="Arjun_Singh_Resume.pdf" class="btn btn-ghost">
+              Download Resume ↗
+            </a>
           </div>
         </div>
 
-        <div class="cells cells-3 contact-cells" data-reveal>
-          <a href="https://www.linkedin.com/in/arjun-singh-682453378/" target="_blank" rel="noopener noreferrer"
-            class="cell cell-link contact-cell">
-            <span class="cell-k mono"><svg class="cell-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg> LinkedIn</span>
-            <span class="cell-v">arjun-singh-682453378 <span class="cell-arrow" aria-hidden="true">↗</span></span>
+        <div class="contact-links reveal">
+          <a href="https://www.linkedin.com/in/arjun-singh-682453378/" target="_blank" rel="noreferrer"
+            class="link-row">
+            <span>LinkedIn</span>
+            <span class="mono">arjun-singh ↗</span>
           </a>
-          <a href="https://unstop.com/u/arjunsin14938" target="_blank" rel="noopener noreferrer"
-            class="cell cell-link contact-cell">
-            <span class="cell-k mono"><svg class="cell-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.394 0 0 5.394 0 12s5.394 12 12 12 12-5.394 12-12S18.606 0 12 0Zm-1.2 16.86H8.303v-1.127c-.715 1.091-1.588 1.552-2.897 1.552-2.085 0-3.248-1.2-3.248-3.333V7.248h2.509v6.182c0 1.164.533 1.722 1.6 1.722 1.224 0 2.012-.752 2.012-1.891V7.236h2.509v9.625zm8.533 0v-5.939c0-1.14-.533-1.721-1.6-1.721-1.224 0-2.012.752-2.012 1.89v5.77h-2.509V7.237h2.497V8.63c.715-1.09 1.588-1.551 2.897-1.551 2.085 0 3.249 1.2 3.249 3.333v6.449z"/></svg> Unstop</span>
-            <span class="cell-v">arjunsin14938 <span class="cell-arrow" aria-hidden="true">↗</span></span>
+          <a href="https://github.com/wdymarjun" target="_blank" rel="noreferrer" class="link-row">
+            <span>GitHub</span>
+            <span class="mono">@wdymarjun ↗</span>
           </a>
-          <a href="https://github.com/wdymarjun" target="_blank" rel="noopener noreferrer"
-            class="cell cell-link contact-cell">
-            <span class="cell-k mono"><svg class="cell-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub</span>
-            <span class="cell-v">@wdymarjun <span class="cell-arrow" aria-hidden="true">↗</span></span>
+          <a href="https://unstop.com/u/arjunsin14938" target="_blank" rel="noreferrer" class="link-row">
+            <span>Unstop</span>
+            <span class="mono">arjunsin14938 ↗</span>
+          </a>
+          <a href="mailto:mail6arjun478@gmail.com" class="link-row">
+            <span>Direct Email</span>
+            <span class="mono">mail6arjun478@gmail.com ↗</span>
           </a>
         </div>
       </div>
     </section>
-
-    <!-- ============ FOOTER ============ -->
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-row">
-          <p class="mono">© 2026 Arjun Singh (@wdymarjun) · Systems-Oriented Software Engineer</p>
-          <div class="footer-links" aria-label="Official Links">
-            <a href="https://github.com/wdymarjun" target="_blank" rel="noopener noreferrer" class="footer-logo-link" title="GitHub (@wdymarjun)" aria-label="GitHub">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/arjun-singh-682453378/" target="_blank" rel="noopener noreferrer" class="footer-logo-link" title="LinkedIn" aria-label="LinkedIn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-            </a>
-            <a href="https://unstop.com/u/arjunsin14938" target="_blank" rel="noopener noreferrer" class="footer-logo-link" title="Unstop (arjunsin14938)" aria-label="Unstop">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.394 0 0 5.394 0 12s5.394 12 12 12 12-5.394 12-12S18.606 0 12 0Zm-1.2 16.86H8.303v-1.127c-.715 1.091-1.588 1.552-2.897 1.552-2.085 0-3.248-1.2-3.248-3.333V7.248h2.509v6.182c0 1.164.533 1.722 1.6 1.722 1.224 0 2.012-.752 2.012-1.891V7.236h2.509v9.625zm8.533 0v-5.939c0-1.14-.533-1.721-1.6-1.721-1.224 0-2.012.752-2.012 1.89v5.77h-2.509V7.237h2.497V8.63c.715-1.09 1.588-1.551 2.897-1.551 2.085 0 3.249 1.2 3.249 3.333v6.449z"/></svg>
-            </a>
-            <a href="mailto:mail6arjun478@gmail.com" class="footer-logo-link" title="Email (mail6arjun478@gmail.com)" aria-label="Email">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-            </a>
-            <a href="Arjun_Singh_Resume.pdf" download="Arjun_Singh_Resume.pdf" class="footer-logo-link" title="Download Resume (PDF)" aria-label="Download Resume">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="wordmark" id="wordmark" role="button" tabindex="0" aria-label="Arjun Singh">
-        <span>ARJUN</span><span>SINGH</span>
-      </div>
-    </footer>
 
   </main>
 
-  <!-- ============ LIGHTBOX ============ -->
-  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project inspector">
-    <div class="modal-box" id="modalChassis">
+  <footer class="site-footer" id="siteFooter">
+    <div class="container footer-bar">
+      <span class="mono">© 2026 Arjun Singh (@wdymarjun) · Jaipur, India</span>
+      <a href="#top" class="mono">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ CASE STUDY & STAGE VIDEO MODAL ============ -->
+  <div id="caseModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-box" id="modalBox">
       <div class="modal-head">
-        <div class="modal-meta">
-          <span class="modal-index mono" id="modalIndexPill">SYSTEM_SPEC // 01 OF 04</span>
-          <div class="modal-titles">
-            <h3 id="modalTitle">System Architecture View</h3>
-            <p class="mono" id="modalSubtitle">Hardware &amp; Systems Specification</p>
-          </div>
+        <div>
+          <span class="mono modal-kicker" id="modalKicker">CASE STUDY // 01</span>
+          <h2 id="modalTitle">Product Title</h2>
         </div>
-        <div class="modal-controls">
-          <button id="modalPrevBtn" class="modal-btn" title="Previous (← Arrow)" aria-label="Previous project">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              aria-hidden="true">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          <button id="modalNextBtn" class="modal-btn" title="Next (→ Arrow)" aria-label="Next project">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              aria-hidden="true">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-          <button id="modalZoomBtn" class="modal-btn mono" title="Toggle zoom (Z)" aria-label="Toggle zoom">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              <line x1="11" y1="8" x2="11" y2="14"></line>
-              <line x1="8" y1="11" x2="14" y2="11"></line>
-            </svg>
-            <span class="ctrl-label">Zoom</span>
-          </button>
-          <button id="modalCloseBtn" class="modal-btn modal-close" aria-label="Close modal">✕</button>
-        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
       </div>
 
       <div class="modal-body">
-        <div class="modal-viewport" id="modalViewport">
-          <div class="modal-image-frame" id="modalImageFrame">
-            <img id="modalImage" src="" alt="System Preview">
-            <video id="modalVideo" class="modal-video" muted playsinline controls style="display: none; width: 100%; height: 100%; object-fit: contain; background: #000;"></video>
-          </div>
-          <span class="zoom-badge mono" id="zoomBadge">Click to Zoom</span>
+        <div class="modal-media">
+          <img id="modalImage" src="" alt="Product visual" />
+          <video id="modalVideo" class="is-hidden" controls playsinline muted
+            aria-label="Hackathon award ceremony video"></video>
         </div>
 
-        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+
+        <div class="modal-prd-grid" id="modalPrdGrid">
+          <div class="modal-prd-cell">
+            <span class="mono">User Problem</span>
+            <p id="mProblem"></p>
+          </div>
+          <div class="modal-prd-cell">
+            <span class="mono">Product Bet &amp; Trade-off</span>
+            <p id="mBet"></p>
+          </div>
+          <div class="modal-prd-cell">
+            <span class="mono">System Architecture</span>
+            <p id="mArch"></p>
+          </div>
+          <div class="modal-prd-cell">
+            <span class="mono">Shipped Outcome</span>
+            <p id="mOutcome"></p>
+          </div>
+        </div>
 
         <div class="modal-foot">
-          <p class="modal-desc" id="modalDesc"></p>
-          <div class="modal-actions">
-            <a href="https://github.com/wdymarjun" id="modalRepoBtn" target="_blank" rel="noopener noreferrer"
-              class="btn btn-primary"><span>Inspect Source</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
-            <button id="modalFooterNextBtn" class="btn btn-ghost" type="button"><span>Next Project</span><span
-                class="btn-arrow" aria-hidden="true">→</span></button>
-          </div>
-        </div>
-
-        <div class="modal-keys mono">
-          <span><kbd>ESC</kbd> Close</span>
-          <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
-          <span><kbd>Z</kbd> Zoom</span>
+          <a href="#" id="mLiveBtn" target="_blank" rel="noreferrer" class="btn btn-ivory is-hidden">
+            Open Live Product ↗
+          </a>
+          <a href="https://github.com/wdymarjun" id="mRepoBtn" target="_blank" rel="noreferrer" class="btn btn-ghost">
+            View GitHub Repo ↗
+          </a>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=hackathon-media-2.3"></script>
+  <script type="module" src="script.js?v=charcoal-mustard-1.2"></script>
 </body>
 
 </html>
