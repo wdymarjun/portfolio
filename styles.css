@@ -1123,7 +1123,7 @@ html.js .hero-reveal {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   color: var(--muted);
 }
@@ -1328,15 +1328,6 @@ html.js .hero-reveal {
 
   .eclipse-stage-wrap {
     height: clamp(310px, 50svh, 400px);
-  }
-
-  .eclipse-foot {
-    justify-content: center;
-  }
-
-  .eclipse-foot>span:first-child,
-  .eclipse-foot>span:last-child {
-    display: none;
   }
 
   .eclipse-orbit {
