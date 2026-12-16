@@ -966,6 +966,14 @@ html.js .hero-reveal {
   border-bottom: 1px solid var(--hairline);
 }
 
+.craft-section,
+.about-section,
+.podium-section,
+.contact-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 740px;
+}
+
 .section-front {
   position: relative;
   z-index: 2;
@@ -2979,6 +2987,26 @@ html.js .hero-reveal {
     --size: min(74vw, 320px);
     right: calc(var(--size) * -0.76);
     opacity: 0.16;
+    filter: none;
+  }
+
+  body::after {
+    mix-blend-mode: normal;
+    opacity: 0.03;
+  }
+
+  .topbar,
+  .btn-ghost,
+  .modal,
+  .modal-head,
+  .drawer-backdrop {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .reveal,
+  .js-reveal {
+    filter: none !important;
   }
 
   .container {
@@ -3185,4 +3213,34 @@ html.js .hero-reveal {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Low-tier Device Fast-Path (4GB RAM / Data-Saver / Low Core Count) */
+html.low-power body::after {
+  display: none;
+}
+
+html.low-power #scrollDial {
+  filter: none;
+}
+
+html.low-power .topbar,
+html.low-power .btn-ghost,
+html.low-power .modal,
+html.low-power .modal-head,
+html.low-power .drawer-backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html.low-power .reveal,
+html.low-power .js-reveal {
+  filter: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.low-power .spotlight-card::before {
+  display: none;
 }

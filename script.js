@@ -4,6 +4,16 @@ const EMAIL = 'mail6arjun478@gmail.com';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/arjun-singh-682453378/';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const netConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+const lowPowerMode = Boolean(
+  reducedMotion ||
+  (netConn && netConn.saveData) ||
+  (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4) ||
+  (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4 && !finePointer)
+);
+if (lowPowerMode) {
+  document.documentElement.classList.add('low-power');
+}
 
 const CASES = [
   {
@@ -133,15 +143,15 @@ function initHeroWave() {
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !lowPowerMode,
       alpha: true,
-      powerPreference: 'high-performance'
+      powerPreference: lowPowerMode ? 'default' : 'high-performance'
     });
   } catch {
     return;
   }
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  const dpr = Math.min(window.devicePixelRatio || 1, lowPowerMode ? 1 : 1.5);
   renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
@@ -237,7 +247,9 @@ function initHeroWave() {
     uMouse: { value: new THREE.Vector2(0, 0) }
   };
 
-  const geometry = new THREE.PlaneGeometry(17.5, 11, 160, 104);
+  const segX = lowPowerMode ? 64 : 112;
+  const segY = lowPowerMode ? 42 : 72;
+  const geometry = new THREE.PlaneGeometry(17.5, 11, segX, segY);
   const material = new THREE.ShaderMaterial({
     vertexShader,
     fragmentShader,
@@ -251,7 +263,7 @@ function initHeroWave() {
   waveMesh.position.set(0, -0.82, 0);
   scene.add(waveMesh);
 
-  const sparkCount = 96;
+  const sparkCount = lowPowerMode ? 32 : 72;
   const sparkPositions = new Float32Array(sparkCount * 3);
   for (let i = 0; i < sparkCount; i++) {
     sparkPositions[i * 3] = (Math.random() - 0.5) * 12.5;
@@ -342,6 +354,10 @@ function initHeroWave() {
   function tick(now) {
     if (!isVisible || document.hidden) {
       rafId = 0;
+      return;
+    }
+    if (lowPowerMode && now - last < 30) {
+      rafId = requestAnimationFrame(tick);
       return;
     }
     const dt = Math.min(0.04, Math.max(0.001, (now - last) / 1000));
@@ -471,16 +487,44 @@ function initWordLighting() {
       })
     );
     const spans = p.querySelectorAll('span');
+    let inView = true;
+    let rafPending = false;
 
     const update = () => {
+      rafPending = false;
+      if (!inView) return;
       const top = p.getBoundingClientRect().top;
       const t = Math.min(1, Math.max(0, (window.innerHeight * 0.85 - top) / (window.innerHeight * 0.48)));
+      const cutoff = t * spans.length;
       spans.forEach((s, i) => {
-        s.style.opacity = i < t * spans.length ? '1' : '0.22';
+        const op = i < cutoff ? '1' : '0.22';
+        if (s._op !== op) {
+          s._op = op;
+          s.style.opacity = op;
+        }
       });
     };
 
-    window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(
+        (entries) => {
+          inView = entries[0]?.isIntersecting ?? true;
+          if (inView) update();
+        },
+        { rootMargin: '120px 0px' }
+      ).observe(p);
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (inView && !rafPending) {
+          rafPending = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
     update();
   });
 }
@@ -751,7 +795,7 @@ function initMatrixSpotlight() {
     }
   }
 
-  if (!finePointer || reducedMotion) return;
+  if (!finePointer || reducedMotion || lowPowerMode) return;
 
   card.addEventListener('pointermove', (e) => {
     const rect = card.getBoundingClientRect();
@@ -807,7 +851,7 @@ function initMetricCounters() {
 }
 
 function initSpotlights() {
-  if (!finePointer || reducedMotion) return;
+  if (!finePointer || reducedMotion || lowPowerMode) return;
 
   document.querySelectorAll('.spotlight-card').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
@@ -1393,7 +1437,7 @@ function initEclipseTriangle() {
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, lowPowerMode ? 1 : 1.5);
     const w = Math.max(1, Math.floor(rect.width * dpr));
     const h = Math.max(1, Math.floor(rect.height * dpr));
     if (canvas.width !== w || canvas.height !== h) {
@@ -1447,6 +1491,11 @@ function initEclipseTriangle() {
   function tick(now) {
     if (!isVisible || document.hidden) {
       rafId = 0;
+      return;
+    }
+
+    if (lowPowerMode && now - last < 30) {
+      rafId = requestAnimationFrame(tick);
       return;
     }
 

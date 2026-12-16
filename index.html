@@ -33,7 +33,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=responsive-1.0" />
+  <link rel="stylesheet" href="styles.css?v=perf-1.0" />
 </head>
 
 <body>
@@ -115,7 +115,8 @@
     <!-- ============ 01. CENTERED 3D SPIKE & BRONZE WAVE HERO ============ -->
     <section class="hero" id="top" tabindex="-1">
       <div class="hero-bg-layer" data-parallax="0.14" aria-hidden="true">
-        <img src="assets/bg-charcoal-mustard-spikes.jpg" alt="" loading="eager" decoding="async" />
+        <img src="assets/bg-charcoal-mustard-spikes.jpg" alt="" loading="eager" decoding="async"
+          fetchpriority="high" />
       </div>
       <canvas id="heroWaveCanvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
@@ -214,7 +215,7 @@
           aria-label="Inbox Quest — more info"
           style="--tx: clamp(-400px, -27vw, -240px); --ty: clamp(-185px, -19vh, -138px); --stagger: 40ms; --float-dur: 5.4s; --float-delay: -0.6s;">
           <span class="node-float">
-            <img class="node-thumb" src="assets/inbox-hero.png" alt="" />
+            <img class="node-thumb" src="assets/inbox-hero.png" alt="" loading="lazy" decoding="async" />
             <span class="node-caption">
               <span class="node-name">Inbox Quest</span>
               <span class="mono node-more">More info ↗</span>
@@ -226,7 +227,7 @@
           aria-label="PaiGen AI — more info"
           style="--tx: clamp(240px, 27vw, 400px); --ty: clamp(-185px, -19vh, -138px); --stagger: 120ms; --float-dur: 6.1s; --float-delay: -2.1s;">
           <span class="node-float">
-            <img class="node-thumb" src="assets/paigen-product-3d.jpg" alt="" />
+            <img class="node-thumb" src="assets/paigen-product-3d.jpg" alt="" loading="lazy" decoding="async" />
             <span class="node-caption">
               <span class="node-name">PaiGen AI</span>
               <span class="mono node-more">More info ↗</span>
@@ -238,7 +239,7 @@
           aria-label="Wi-Fi Boost Guard — more info"
           style="--tx: clamp(-500px, -34vw, -300px); --ty: clamp(72px, 10vh, 118px); --stagger: 200ms; --float-dur: 5.8s; --float-delay: -1.4s;">
           <span class="node-float">
-            <img class="node-thumb" src="assets/wifi-hero.jpg" alt="" />
+            <img class="node-thumb" src="assets/wifi-hero.jpg" alt="" loading="lazy" decoding="async" />
             <span class="node-caption">
               <span class="node-name">Wi-Fi Boost Guard</span>
               <span class="mono node-more">More info ↗</span>
@@ -250,7 +251,7 @@
           aria-label="ASC Spatial 3D — more info"
           style="--tx: clamp(300px, 34vw, 500px); --ty: clamp(72px, 10vh, 118px); --stagger: 280ms; --float-dur: 6.4s; --float-delay: -3.2s;">
           <span class="node-float">
-            <img class="node-thumb" src="assets/asc-hero.png" alt="" />
+            <img class="node-thumb" src="assets/asc-hero.png" alt="" loading="lazy" decoding="async" />
             <span class="node-caption">
               <span class="node-name">ASC Spatial 3D</span>
               <span class="mono node-more">More info ↗</span>
@@ -262,7 +263,7 @@
           aria-label="Python AI Pipelines — more info"
           style="--tx: 0px; --ty: clamp(275px, 34vh, 320px); --stagger: 360ms; --float-dur: 5.6s; --float-delay: -2.7s;">
           <span class="node-float">
-            <img class="node-thumb" src="assets/python-pipeline-3d.jpg" alt="" />
+            <img class="node-thumb" src="assets/python-pipeline-3d.jpg" alt="" loading="lazy" decoding="async" />
             <span class="node-caption">
               <span class="node-name">Python AI Pipelines</span>
               <span class="mono node-more">More info ↗</span>
@@ -631,7 +632,7 @@
     </div>
   </div>
 
-  <script type="module" src="script.js?v=charcoal-mustard-1.2"></script>
+  <script type="module" src="script.js?v=perf-1.0"></script>
 </body>
 
 </html>
