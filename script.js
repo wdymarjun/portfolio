@@ -221,16 +221,16 @@ function initHeroWave() {
       float fineX = smoothstep(0.955, 0.998, abs(sin(vUv.x * 108.0)));
       float contour = max(lineGrid, fineX * 0.42) * contourMask;
 
-      vec3 charcoalBase = vec3(0.059, 0.063, 0.078);
-      vec3 charcoalRidge = vec3(0.118, 0.125, 0.157);
-      vec3 richSilver = vec3(0.706, 0.737, 0.784);
-      vec3 brightWhite = vec3(0.965, 0.976, 0.992);
+      vec3 espressoBase = vec3(0.094, 0.078, 0.071);
+      vec3 espressoRidge = vec3(0.165, 0.137, 0.118);
+      vec3 champagneGold = vec3(0.776, 0.631, 0.408);
+      vec3 ivoryCream = vec3(0.957, 0.937, 0.902);
 
-      vec3 col = mix(charcoalBase, charcoalRidge, 0.28 + diff * 0.65);
-      col = mix(col, richSilver, clamp(diff * 0.24 + rim * 0.44, 0.0, 0.68));
-      vec3 crestSheen = mix(richSilver, brightWhite, smoothstep(0.45, 0.95, spec * 0.65 + vUv.x * 0.35));
-      col += crestSheen * spec * 0.76;
-      col += mix(richSilver, brightWhite, 0.30) * contour * (0.28 + diff * 0.44);
+      vec3 col = mix(espressoBase, espressoRidge, 0.28 + diff * 0.65);
+      col = mix(col, champagneGold, clamp(diff * 0.24 + rim * 0.44, 0.0, 0.68));
+      vec3 crestSheen = mix(champagneGold, ivoryCream, smoothstep(0.45, 0.95, spec * 0.65 + vUv.x * 0.35));
+      col += crestSheen * spec * 0.78;
+      col += mix(champagneGold, ivoryCream, 0.30) * contour * (0.28 + diff * 0.44);
 
       float edgeFade = smoothstep(0.0, 0.2, vUv.x) * (1.0 - smoothstep(0.8, 1.0, vUv.x));
       float depthFade = smoothstep(0.02, 0.24, vUv.y) * (1.0 - smoothstep(0.76, 1.0, vUv.y));
@@ -272,7 +272,7 @@ function initHeroWave() {
   const sparkGeo = new THREE.BufferGeometry();
   sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3));
   const sparkMat = new THREE.PointsMaterial({
-    color: 0xc8d0dc,
+    color: 0xd4b079,
     size: 0.045,
     transparent: true,
     opacity: 0.56,
@@ -1174,8 +1174,8 @@ function initEclipseTriangle() {
       vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / minDim - vec2(0.0, 0.075);
       float px = 1.0 / minDim;
 
-      vec3 charcoalBg = vec3(0.059, 0.063, 0.078);
-      vec3 triCore = vec3(0.028, 0.030, 0.038);
+      vec3 espressoBg = vec3(0.094, 0.078, 0.071);
+      vec3 triCore = vec3(0.032, 0.026, 0.022);
 
       float dTri = sdTriangle(p, V_T, V_BL, V_BR);
       float outsideMask = smoothstep(-0.35 * px, 0.95 * px, dTri);
@@ -1222,16 +1222,17 @@ function initEclipseTriangle() {
       lum = lum / (1.0 + 0.54 * lum);
       lum = smoothstep(0.0, 1.0, pow(clamp(lum, 0.0, 1.0), 0.98));
 
-      // Butter-smooth cosine dispersion glowing off dark charcoal ground (#0f1014)
+      // Rainbow prism refracting cleanly out of blazing incandescent white light on rich espresso ground
       float angle = atan(dc.y, dc.x) / 6.2831853 + 0.5;
       float phase = angle + d * 0.55 - u_time * 0.052;
       vec3 darkRainbow = prismSpectrum(phase);
-      vec3 brightRainbow = clamp(darkRainbow * 1.32 + vec3(0.10), 0.0, 1.0);
+      vec3 brightRainbow = clamp(darkRainbow * 1.32 + vec3(0.14), 0.0, 1.0);
 
-      float edgeHot = smoothstep(0.0, 1.0, exp(-d * 38.0)) * (0.24 + 0.76 * sideWeight);
-      vec3 rayCol = mix(darkRainbow * 0.82, brightRainbow, edgeHot);
+      float whiteCore = smoothstep(0.32, 0.96, lum) * exp(-d * 30.0) * (0.30 + 0.70 * sideWeight);
+      float beamWhite = pow(lum, 1.55) * (0.25 + 0.55 * sideWeight);
+      vec3 rayCol = mix(brightRainbow, vec3(1.0, 0.988, 0.965), clamp(whiteCore * 0.78 + beamWhite * 0.36, 0.0, 0.88));
 
-      vec3 outerCol = mix(charcoalBg, rayCol, lum);
+      vec3 outerCol = mix(espressoBg, rayCol, lum);
       vec3 col = mix(triCore, outerCol, outsideMask);
 
       float n1 = ign(gl_FragCoord.xy);
