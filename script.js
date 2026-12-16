@@ -1133,7 +1133,6 @@ function initEclipseTriangle() {
     uniform float u_hover;
     uniform vec2  u_lightPos;
     uniform float u_lightPower;
-    uniform float u_time;
 
     const vec2 V_T  = vec2( 0.0,       0.168);
     const vec2 V_BL = vec2(-0.193990, -0.168);
@@ -1159,14 +1158,8 @@ function initEclipseTriangle() {
 
     float ign(vec2 fc) {
       vec3 m = vec3(0.06711056, 0.00583715, 52.9829189);
-      return fract(m.z * fract(dot(fc, m.xy)));
-    }
-
-    // Infinitely smooth C-infinity cosine rainbow dispersion with rich dark jewel tones
-    vec3 prismSpectrum(float phase) {
-      vec3 base = vec3(0.42, 0.24, 0.44);
-      vec3 amp  = vec3(0.42, 0.28, 0.44);
-      return clamp(base + amp * cos(6.2831853 * (phase + vec3(0.00, 0.34, 0.68))), 0.0, 1.0);
+      float n = fract(m.z * fract(dot(fc, m.xy)));
+      return n;
     }
 
     void main() {
@@ -1186,53 +1179,45 @@ function initEclipseTriangle() {
 
       float d = max(dTri, 0.0);
 
-      // Silky dense-at-ends clockwise directional glow + soft dark umbra
+      // Pure continuous radial distance from orbiting pure white light orb
       vec2 dp = p - u_lightPos;
       float dist2 = dot(dp, dp);
-      float softDist = sqrt(dist2 + 0.014);
+      float softDist = sqrt(dist2 + 0.012);
 
       vec2 dc = p - C;
       vec2 lc = u_lightPos - C;
-      float lenC = sqrt(dot(dc, dc) + 0.0035);
+      float lenC = sqrt(dot(dc, dc) + 0.0030);
       float lenL = sqrt(dot(lc, lc) + 1e-5);
       float align = dot(dc, lc) / (lenC * lenL);
-      float sideWeight = pow(clamp(0.5 + 0.5 * align, 0.0, 1.0), 2.10);
+      float sideWeight = pow(clamp(0.5 + 0.5 * align, 0.0, 1.0), 2.20);
 
-      float rimBand = exp(-d * 30.0) * exp(-softDist * 5.2) * (0.12 + 0.88 * sideWeight);
-      float midBand = exp(-d * 8.5)  * exp(-softDist * 4.4) * sideWeight;
-      float fogBand = exp(-softDist * 4.0) / (1.0 + 4.2 * dist2) * sideWeight;
+      float rimBand = exp(-d * 34.0) * exp(-softDist * 5.8) * (0.10 + 0.90 * sideWeight);
+      float midBand = exp(-d * 9.5)  * exp(-softDist * 4.6) * sideWeight;
+      float fogBand = exp(-softDist * 4.4) / (1.0 + 4.5 * dist2) * sideWeight;
 
       float directional = u_lightPower * (
-        3.65 * rimBand +
-        0.92 * midBand +
-        0.44 * fogBand
+        3.55 * rimBand +
+        0.90 * midBand +
+        0.42 * fogBand
       );
 
       float baseRim =
-        0.210 * exp(-d * 52.0) +
-        0.045 * exp(-d * 16.0);
+        0.165 * exp(-d * 56.0) +
+        0.032 * exp(-d * 18.0);
 
       float hoverGlow = u_hover * (
-        0.340 * exp(-d * 42.0) +
-        0.135 * exp(-d * 13.0) +
-        0.050 * exp(-d * 5.0)
+        0.320 * exp(-d * 46.0) +
+        0.125 * exp(-d * 14.0) +
+        0.045 * exp(-d * 5.2)
       );
 
       float lum = directional + baseRim + hoverGlow;
-      lum = lum / (1.0 + 0.54 * lum);
-      lum = smoothstep(0.0, 1.0, pow(clamp(lum, 0.0, 1.0), 0.98));
+      lum = lum / (1.0 + 0.56 * lum);
+      lum = smoothstep(0.0, 1.0, pow(clamp(lum, 0.0, 1.0), 0.96));
 
-      // Rainbow prism refracting cleanly out of blazing incandescent white light on rich espresso ground
-      float angle = atan(dc.y, dc.x) / 6.2831853 + 0.5;
-      float phase = angle + d * 0.55 - u_time * 0.052;
-      vec3 darkRainbow = prismSpectrum(phase);
-      vec3 brightRainbow = clamp(darkRainbow * 1.32 + vec3(0.14), 0.0, 1.0);
-
-      float whiteCore = smoothstep(0.32, 0.96, lum) * exp(-d * 30.0) * (0.30 + 0.70 * sideWeight);
-      float beamWhite = pow(lum, 1.55) * (0.25 + 0.55 * sideWeight);
-      vec3 rayCol = mix(brightRainbow, vec3(1.0, 0.988, 0.965), clamp(whiteCore * 0.78 + beamWhite * 0.36, 0.0, 0.88));
-
-      vec3 outerCol = mix(espressoBg, rayCol, lum);
+      // Strict pure white light (#ffffff) radiating over rich espresso charcoal
+      vec3 pureWhite = vec3(1.0, 1.0, 1.0);
+      vec3 outerCol = mix(espressoBg, pureWhite, lum);
       vec3 col = mix(triCore, outerCol, outsideMask);
 
       float n1 = ign(gl_FragCoord.xy);
@@ -1278,7 +1263,6 @@ function initEclipseTriangle() {
   const uHover = gl.getUniformLocation(program, 'u_hover');
   const uLightPos = gl.getUniformLocation(program, 'u_lightPos');
   const uLightPower = gl.getUniformLocation(program, 'u_lightPower');
-  const uTime = gl.getUniformLocation(program, 'u_time');
 
   function edgeSign(px, py, ax, ay, bx, by) {
     return (px - bx) * (ay - by) - (ax - bx) * (py - by);
@@ -1473,7 +1457,6 @@ function initEclipseTriangle() {
     gl.uniform1f(uHover, hoverVal);
     gl.uniform2f(uLightPos, lightPos.x, lightPos.y);
     gl.uniform1f(uLightPower, lightPower);
-    gl.uniform1f(uTime, reducedMotion ? 0.0 : t);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     rafId = requestAnimationFrame(tick);
