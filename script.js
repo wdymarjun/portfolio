@@ -1167,8 +1167,12 @@ function initEclipseTriangle() {
       vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / minDim - vec2(0.0, 0.075);
       float px = 1.0 / minDim;
 
-      vec3 espressoBg = vec3(0.094, 0.078, 0.071);
-      vec3 triCore = vec3(0.032, 0.026, 0.022);
+      vec3 espressoBg  = vec3(0.094, 0.078, 0.071);
+      vec3 triCore     = vec3(0.032, 0.026, 0.022);
+      vec3 warmUmber   = vec3(0.280, 0.215, 0.160);
+      vec3 warmGold    = vec3(0.776, 0.631, 0.408);
+      vec3 champBright = vec3(0.894, 0.773, 0.580);
+      vec3 ivoryPeak   = vec3(0.957, 0.937, 0.902);
 
       float dTri = sdTriangle(p, V_T, V_BL, V_BR);
       float outsideMask = smoothstep(-0.35 * px, 0.95 * px, dTri);
@@ -1215,10 +1219,12 @@ function initEclipseTriangle() {
       lum = lum / (1.0 + 0.56 * lum);
       lum = smoothstep(0.0, 1.0, pow(clamp(lum, 0.0, 1.0), 0.96));
 
-      // Strict pure white light (#ffffff) radiating over rich espresso charcoal
-      vec3 pureWhite = vec3(1.0, 1.0, 1.0);
-      vec3 outerCol = mix(espressoBg, pureWhite, lum);
-      vec3 col = mix(triCore, outerCol, outsideMask);
+      // Familiar warm espresso -> brushed bronze -> champagne ivory blend matching portfolio palette
+      vec3 warmGlow = mix(espressoBg, warmUmber, smoothstep(0.0, 0.28, lum));
+      warmGlow = mix(warmGlow, warmGold, smoothstep(0.18, 0.58, lum));
+      warmGlow = mix(warmGlow, champBright, smoothstep(0.50, 0.82, lum));
+      warmGlow = mix(warmGlow, ivoryPeak, smoothstep(0.76, 1.0, lum));
+      vec3 col = mix(triCore, warmGlow, outsideMask);
 
       float n1 = ign(gl_FragCoord.xy);
       float n2 = ign(gl_FragCoord.xy + vec2(17.0, 31.0));
