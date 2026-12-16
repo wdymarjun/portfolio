@@ -223,14 +223,14 @@ function initHeroWave() {
 
       vec3 charcoalBase = vec3(0.059, 0.063, 0.078);
       vec3 charcoalRidge = vec3(0.118, 0.125, 0.157);
-      vec3 lightRed = vec3(0.878, 0.353, 0.361);
-      vec3 brightWhite = vec3(0.992, 0.960, 0.960);
+      vec3 richSilver = vec3(0.706, 0.737, 0.784);
+      vec3 brightWhite = vec3(0.965, 0.976, 0.992);
 
       vec3 col = mix(charcoalBase, charcoalRidge, 0.28 + diff * 0.65);
-      col = mix(col, lightRed, clamp(diff * 0.24 + rim * 0.44, 0.0, 0.68));
-      vec3 crestSheen = mix(lightRed, brightWhite, smoothstep(0.45, 0.95, spec * 0.65 + vUv.x * 0.35));
-      col += crestSheen * spec * 0.74;
-      col += mix(lightRed, brightWhite, 0.30) * contour * (0.28 + diff * 0.44);
+      col = mix(col, richSilver, clamp(diff * 0.24 + rim * 0.44, 0.0, 0.68));
+      vec3 crestSheen = mix(richSilver, brightWhite, smoothstep(0.45, 0.95, spec * 0.65 + vUv.x * 0.35));
+      col += crestSheen * spec * 0.76;
+      col += mix(richSilver, brightWhite, 0.30) * contour * (0.28 + diff * 0.44);
 
       float edgeFade = smoothstep(0.0, 0.2, vUv.x) * (1.0 - smoothstep(0.8, 1.0, vUv.x));
       float depthFade = smoothstep(0.02, 0.24, vUv.y) * (1.0 - smoothstep(0.76, 1.0, vUv.y));
@@ -272,7 +272,7 @@ function initHeroWave() {
   const sparkGeo = new THREE.BufferGeometry();
   sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3));
   const sparkMat = new THREE.PointsMaterial({
-    color: 0xe05a5a,
+    color: 0xc8d0dc,
     size: 0.045,
     transparent: true,
     opacity: 0.56,
