@@ -1,7 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 
 const EMAIL = 'mail6arjun478@gmail.com';
-const LINKEDIN_URL = 'https://www.linkedin.com/in/arjun-singh-682453378/';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const netConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -871,7 +870,6 @@ function initModal() {
   const kickerEl = document.getElementById('modalKicker');
   const titleEl = document.getElementById('modalTitle');
   const imgEl = document.getElementById('modalImage');
-  const videoEl = document.getElementById('modalVideo');
   const thumbsEl = document.getElementById('modalThumbs');
   const prdGrid = document.getElementById('modalPrdGrid');
   const mProblem = document.getElementById('mProblem');
@@ -902,12 +900,6 @@ function initModal() {
     document.body.style.overflow = '';
     setBackgroundInert(false);
 
-    if (videoEl) {
-      videoEl.pause();
-      videoEl.removeAttribute('src');
-      videoEl.load();
-    }
-
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
     }
@@ -919,12 +911,6 @@ function initModal() {
 
     if (kickerEl) kickerEl.textContent = data.kicker;
     if (titleEl) titleEl.textContent = data.title;
-
-    if (videoEl) {
-      videoEl.pause();
-      videoEl.classList.add('is-hidden');
-      videoEl.removeAttribute('src');
-    }
 
     if (imgEl && data.images[0]) {
       imgEl.classList.remove('is-hidden');
@@ -991,42 +977,12 @@ function initModal() {
     announce(`Opened case study for ${data.title}.`);
   }
 
-  function openVideo(trigger) {
-    if (kickerEl) kickerEl.textContent = 'RECOGNITION // HACKATHON STAGE PROOF';
-    if (titleEl) titleEl.textContent = 'On-Stage Recognition & Trophy Reception';
-
-    if (imgEl) imgEl.classList.add('is-hidden');
-    if (thumbsEl) {
-      thumbsEl.innerHTML = '';
-      thumbsEl.classList.add('is-hidden');
-    }
-    if (prdGrid) prdGrid.classList.add('is-hidden');
-    if (liveBtn) liveBtn.classList.add('is-hidden');
-    if (repoBtn) {
-      repoBtn.href = LINKEDIN_URL;
-      repoBtn.textContent = 'View Recognition on LinkedIn ↗';
-      repoBtn.classList.remove('is-hidden');
-    }
-
-    if (videoEl) {
-      videoEl.classList.remove('is-hidden');
-      videoEl.src = 'hackathon_ceremony.mp4';
-      videoEl.play().catch(() => { });
-    }
-
-    openModal(trigger);
-    announce('Opened hackathon stage ceremony video.');
-  }
-
   document.querySelectorAll('button[data-case]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number.parseInt(btn.dataset.case || '', 10);
       if (!Number.isNaN(idx)) openCase(idx, btn);
     });
   });
-
-  const ceremonyBtn = document.getElementById('watchCeremonyBtn');
-  ceremonyBtn?.addEventListener('click', () => openVideo(ceremonyBtn));
 
   closeBtn?.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => {
@@ -1110,25 +1066,6 @@ function initUtilities() {
     };
     syncHeader();
     window.addEventListener('scroll', syncHeader, { passive: true });
-  }
-
-  const clockEl = document.getElementById('jaipurClock');
-  if (clockEl) {
-    const updateClock = () => {
-      try {
-        const fmt = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }).format(new Date());
-        clockEl.textContent = `Jaipur · ${fmt} IST`;
-      } catch {
-        clockEl.textContent = 'Jaipur · IST';
-      }
-    };
-    updateClock();
-    window.setInterval(updateClock, 30000);
   }
 
   const copyBtn = document.getElementById('copyEmailBtn');
